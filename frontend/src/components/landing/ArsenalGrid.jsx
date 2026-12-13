@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useCart, useCartItem } from "@/lib/cart";
+import { useCart, useCartItem, colourKey } from "@/lib/cart";
 import NotifyMe from "@/components/showcase/NotifyMe";
 import PriceTag from "@/components/PriceTag";
 import StarRating from "@/components/StarRating";
@@ -268,7 +268,12 @@ function ProductCard({ p }) {
                 ) : (
                     <>
                         <div className="flex-1">
-                            <AddToCart accent={p.accent} cartKey={p.link} name={p.name} price={p.price} />
+                            <AddToCart
+                                accent={p.accent}
+                                cartKey={colourKey(p.link, activeColor && activeColor.id)}
+                                name={activeColor && activeColor.id !== "smoke" ? `${p.name} · ${activeColor.name}` : p.name}
+                                price={p.price}
+                            />
                         </div>
                         <Link
                             to={p.link}

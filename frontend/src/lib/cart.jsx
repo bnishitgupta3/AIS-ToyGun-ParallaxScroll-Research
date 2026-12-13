@@ -233,6 +233,13 @@ export function useCartItem(key) {
     };
 }
 
+/* Cart key for a product + colour. The default/first colour ("smoke") keeps the
+   product's BASE key, so the existing black line + checkout are completely
+   unchanged; any OTHER colour appends "#<id>" to make a distinct line that maps
+   to its own Shopify variant (see VARIANT_BY_KEY / shopflo strip + checkout-core). */
+export const colourKey = (link, colorId) =>
+    colorId && colorId !== "smoke" ? `${link}#${colorId}` : link;
+
 /* Lookup table: cart key → human-readable product name.
 
    Used by BuyNowSheet to render the cart line items. This is duplicated from
@@ -247,6 +254,10 @@ export function useCartItem(key) {
 export const PRODUCT_LOOKUP = {
     "/product/mp5k": { name: "MP5K", sub: "Water Gun", accent: "#f97316", price: 1299, image: "mp5k.jpg" },
     "/product/m416": { name: "M416 Water X", sub: "Water Gun", accent: "#0871E7", price: 1299, image: "m416.jpg" },
+    // Blue colourway lines — a distinct cart key per colour (see colourKey) so the
+    // right Shopify variant is bought. Excluded from the cross-sell CATALOG below.
+    "/product/mp5k#blue": { name: "MP5K · Hydro Blue", sub: "Water Gun", accent: "#f97316", price: 1299, image: "mp5k-blue.jpg" },
+    "/product/m416#blue": { name: "M416 Water X · Hydro Blue", sub: "Water Gun", accent: "#0871E7", price: 1299, image: "m416-blue.jpg" },
     "/product/crimson": { name: "Crimson Blaster", sub: "Gel Blaster", accent: "#ef4444", comingSoon: true, image: "crimson.jpg" },
     /* Squad packs (bundles) — each is a single cart line. Flagged `bundle` so
        they're excluded from the cross-sell CATALOG below. */
@@ -264,7 +275,7 @@ export const PRODUCT_LOOKUP = {
    stays independent of the Arsenal component. On the Shopify swap this becomes a
    product-recommendations query. */
 export const CATALOG = Object.entries(PRODUCT_LOOKUP)
-    .filter(([, v]) => !v.bundle)
+    .filter(([k, v]) => !v.bundle && !k.includes("#"))
     .map(([key, v]) => ({ key, ...v }));
 
 /* Biggest rupee saving of any bundle vs buying its contents individually —

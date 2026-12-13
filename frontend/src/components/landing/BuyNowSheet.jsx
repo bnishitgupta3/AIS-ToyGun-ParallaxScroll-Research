@@ -13,6 +13,29 @@ const inr = (n) => "₹" + Number(n).toLocaleString("en-IN");
 const cutout = (img) =>
     asset("/assets/products/cutout/" + img.replace(/\.(jpg|jpeg|png)$/i, ".webp"));
 
+/* Line thumbnail: prefer the transparent cutout; if a colour variant has no
+   cutout (e.g. the blue shots), fall back to the raw product photo on error. */
+function CutoutThumb({ file, className }) {
+    const [src, setSrc] = useState(() => cutout(file));
+    const fellBack = useRef(false);
+    return (
+        <img
+            src={src}
+            alt=""
+            draggable="false"
+            loading="lazy"
+            decoding="async"
+            onError={() => {
+                if (!fellBack.current) {
+                    fellBack.current = true;
+                    setSrc(asset("/assets/products/" + file));
+                }
+            }}
+            className={className}
+        />
+    );
+}
+
 /* Checkout gate — lets prod ship the full site WITHOUT a live checkout until
    Shopflo + live payments are ready. Default ON (dev + Cloudflare preview, so
    checkout stays testable); the AWS prod build sets REACT_APP_CHECKOUT_LIVE
@@ -237,11 +260,11 @@ export default function BuyNowSheet({ open, product, onClose }) {
                                     >
                                         {thumbs.length >= 2 ? (
                                             <>
-                                                <img src={cutout(thumbs[0])} alt="" draggable="false" loading="lazy" decoding="async" className="absolute left-0.5 top-1/2 w-9 -translate-y-1/2 -rotate-6 drop-shadow-[0_4px_6px_rgba(0,0,0,0.18)]" />
-                                                <img src={cutout(thumbs[1])} alt="" draggable="false" loading="lazy" decoding="async" className="absolute right-0.5 top-1/2 w-9 -translate-y-1/2 rotate-6 drop-shadow-[0_4px_6px_rgba(0,0,0,0.18)]" />
+                                                <CutoutThumb file={thumbs[0]} className="absolute left-0.5 top-1/2 w-9 -translate-y-1/2 -rotate-6 drop-shadow-[0_4px_6px_rgba(0,0,0,0.18)]" />
+                                                <CutoutThumb file={thumbs[1]} className="absolute right-0.5 top-1/2 w-9 -translate-y-1/2 rotate-6 drop-shadow-[0_4px_6px_rgba(0,0,0,0.18)]" />
                                             </>
                                         ) : thumbs.length === 1 ? (
-                                            <img src={cutout(thumbs[0])} alt="" draggable="false" loading="lazy" decoding="async" className="w-12 -rotate-6 drop-shadow-[0_4px_6px_rgba(0,0,0,0.18)]" />
+                                            <CutoutThumb file={thumbs[0]} className="w-12 -rotate-6 drop-shadow-[0_4px_6px_rgba(0,0,0,0.18)]" />
                                         ) : (
                                             <span className="h-2.5 w-2.5 rounded-full" style={{ background: tint }} />
                                         )}

@@ -5,7 +5,7 @@ import LandingNav from "@/components/landing/LandingNav";
 import LandingFooter from "@/components/landing/LandingFooter";
 import SectionDots from "@/components/landing/SectionDots";
 import NotifyMe from "@/components/showcase/NotifyMe";
-import { useCart, useCartItem } from "@/lib/cart";
+import { useCart, useCartItem, colourKey } from "@/lib/cart";
 import { PRODUCTS } from "@/components/landing/ArsenalSection";
 import { PRODUCT_DETAILS } from "@/lib/productDetails";
 import { asset } from "@/lib/asset";
@@ -102,7 +102,13 @@ function ProductHeader({ product, className = "" }) {
 function BuyBox({ product, details, colors, colorIdx, onPickColor }) {
     const accent = product.accent;
     const { notifyAdded, setQty } = useCart();
-    const { qty } = useCartItem(product.link);
+    // Colour-aware cart key/name: Smoke/default keeps the base key (so the black
+    // line + checkout are unchanged); another colour is a distinct line that maps
+    // to its own Shopify variant.
+    const cColor = colors ? colors[colorIdx] : null;
+    const cartKey = colourKey(product.link, cColor && cColor.id);
+    const cartName = cColor && cColor.id !== "smoke" ? `${product.name} · ${cColor.name}` : product.name;
+    const { qty } = useCartItem(cartKey);
     const navigate = useNavigate();
     const pct = product.mrp && product.price ? Math.round(((product.mrp - product.price) / product.mrp) * 100) : 0;
     // Play-time USP — surfaced as a subtle pill near the price + an accent spec.
@@ -119,13 +125,13 @@ function BuyBox({ product, details, colors, colorIdx, onPickColor }) {
     // separate bundle line). Picking a bigger pack simply adds more units.
     const addTier = () => {
         const t = PACK_TIERS[selectedTier];
-        setQty(product.link, (qty || 0) + t.qty);
+        setQty(cartKey, (qty || 0) + t.qty);
         trackEvent("add_to_cart", {
             currency: "INR",
             value: packPrice(t.qty, t.pct),
-            items: [{ item_id: product.link, item_name: product.name, quantity: t.qty }],
+            items: [{ item_id: cartKey, item_name: cartName, quantity: t.qty }],
         });
-        notifyAdded(product.name, t.qty);
+        notifyAdded(cartName, t.qty);
     };
 
     const goSquad = () => navigate("/", { state: { scrollTo: "#squad-packs" } });
@@ -142,9 +148,9 @@ function BuyBox({ product, details, colors, colorIdx, onPickColor }) {
             trackEvent("begin_checkout", {
                 currency: "INR",
                 value: packPrice(t.qty, t.pct),
-                items: [{ item_id: product.link, item_name: product.name, quantity: t.qty }],
+                items: [{ item_id: cartKey, item_name: cartName, quantity: t.qty }],
             });
-            const res = await startCheckout({ [product.link]: t.qty });
+            const res = await startCheckout({ [cartKey]: t.qty });
             if (res && res.redirectUrl) {
                 window.location.href = res.redirectUrl; // leaves the SPA for hosted checkout
             } else {
@@ -653,7 +659,12 @@ export default function ProductPage() {
     const [colorIdx, setColorIdx] = useState(0);
     const buyRef = useRef(null);
     const { notifyAdded } = useCart();
-    const { qty, set } = useCartItem(link);
+    // Colour-aware key for the mobile sticky bar (same key the BuyBox uses, so
+    // they share the line). Smoke/default -> base key (unchanged black path).
+    const pdpCartKey = product && Array.isArray(product.colors) && product.colors.length > 1
+        ? colourKey(link, product.colors[colorIdx].id)
+        : link;
+    const { qty, set } = useCartItem(pdpCartKey);
     useEffect(() => {
         const el = buyRef.current;
         if (!el || typeof IntersectionObserver === "undefined") {
@@ -671,6 +682,9 @@ export default function ProductPage() {
     const accent = product.accent;
     const colors = Array.isArray(product.colors) && product.colors.length > 1 ? product.colors : null;
     const colorTint = colors && colors[colorIdx] && colors[colorIdx].tint ? { filter: colors[colorIdx].tint } : undefined;
+    const pdpCartName = colors && colors[colorIdx] && colors[colorIdx].id !== "smoke"
+        ? `${product.name} · ${colors[colorIdx].name}`
+        : product.name;
     const summary = getReviewSummary(link);
     const reviews = getReviews(link);
 
@@ -805,15 +819,15 @@ export default function ProductPage() {
                 <div className="fixed inset-x-0 bottom-0 z-40 border-t border-black/10 bg-white/95 px-4 pt-3 backdrop-blur lg:hidden" style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}>
                     <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
                         <div>
-                            <div className="font-inter text-[13px] font-bold text-[#1a1a1a]">{product.name}</div>
+                            <div className="font-inter text-[13px] font-bold text-[#1a1a1a]">{pdpCartName}</div>
                             <div className="font-instrument text-[18px] leading-none text-[#1a1a1a]">{inr(product.price)}</div>
                         </div>
                         <button
                             type="button"
                             onClick={() => {
                                 set((qty || 0) + 1);
-                                trackEvent("add_to_cart", { currency: "INR", value: product.price || 0, items: [{ item_id: product.link, item_name: product.name }] });
-                                notifyAdded(product.name);
+                                trackEvent("add_to_cart", { currency: "INR", value: product.price || 0, items: [{ item_id: pdpCartKey, item_name: pdpCartName }] });
+                                notifyAdded(pdpCartName);
                             }}
                             className="inline-flex items-center gap-2 rounded-full px-6 py-3 font-inter text-[13px] font-bold uppercase tracking-[0.12em] text-white shadow-[0_10px_30px_-8px_rgba(0,0,0,0.4)] active:scale-[0.99]"
                             style={{ background: accent }}

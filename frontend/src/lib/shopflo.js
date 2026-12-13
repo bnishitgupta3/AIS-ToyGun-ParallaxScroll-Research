@@ -72,8 +72,10 @@ function getSessionId() {
     return id;
 }
 
-// "/product/mp5k" -> "mp5k" (the Worker/checkout-core keys are bare).
-const strip = (key) => String(key).replace(/^\/product\//, "").replace(/^\//, "");
+// "/product/mp5k" -> "mp5k"; "/product/mp5k#blue" -> "mp5k-blue" (the
+// Worker/checkout-core keys are bare, and colour variants use a "-<colour>" suffix).
+const strip = (key) =>
+    String(key).replace(/^\/product\//, "").replace(/^\//, "").replace(/#(.+)$/, "-$1");
 
 /* Site cart ({ "/product/mp5k": qty, "/bundle/custom-X": qty }) -> the trusted
    lines the Worker expects ([{product,qty} | {bundle:[{product,qty}]}]). Only

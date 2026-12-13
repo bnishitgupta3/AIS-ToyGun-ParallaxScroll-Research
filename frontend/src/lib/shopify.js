@@ -26,6 +26,9 @@ const ENDPOINT = `https://${DOMAIN}/api/${API_VERSION}/graphql.json`;
 const VARIANT_BY_KEY = {
     "/product/mp5k": "gid://shopify/ProductVariant/60140951798046",
     "/product/m416": "gid://shopify/ProductVariant/60140951830814",
+    // Blue colourway variants (Colour: Blue). Distinct cart keys -> blue variants.
+    "/product/mp5k#blue": "gid://shopify/ProductVariant/61436403319070",
+    "/product/m416#blue": "gid://shopify/ProductVariant/61436403417374",
 };
 
 /* Build-Your-Squad tiers -> the discount CODE created in Shopify admin. Highest
