@@ -488,10 +488,21 @@ function ZoomModal({ images, index, setIndex, onClose, tint }) {
 /* Image gallery with thumbnails. The main image opens the zoom lightbox on tap,
    and flips to the prev/next image on a horizontal drag/swipe (mouse, touch or
    pen — via pointer events), the on-image arrows, the arrow keys, or thumbnails. */
-function Gallery({ product, images, tint }) {
+function Gallery({ product, images, tint, syncImage }) {
     const [active, setActive] = useState(0);
     const [zoomOpen, setZoomOpen] = useState(false);
     const srcs = images.map(productImg);
+    // Colourway sync: when the shopper picks a colour swatch (in BuyBox), jump
+    // the main image to that colour's photo. Thumbnails/arrows still work after.
+    useEffect(() => {
+        if (!syncImage) {
+            return;
+        }
+        const i = images.indexOf(syncImage);
+        if (i >= 0) {
+            setActive(i);
+        }
+    }, [syncImage, images]);
     const multi = srcs.length > 1;
     const go = (dir) => setActive((i) => (i + dir + srcs.length) % srcs.length);
 
@@ -673,7 +684,7 @@ export default function ProductPage() {
                 {/* Mobile: title above the pics (heading -> pics -> price order). */}
                 <ProductHeader product={product} className="mb-5 lg:hidden" />
                 <div ref={buyRef} className="grid gap-6 lg:grid-cols-2 lg:gap-14">
-                    <Gallery product={product} images={details.gallery} tint={colorTint} />
+                    <Gallery product={product} images={details.gallery} tint={colorTint} syncImage={colors ? colors[colorIdx].image : null} />
                     <BuyBox product={product} details={details} colors={colors} colorIdx={colorIdx} onPickColor={setColorIdx} />
                 </div>
             </section>
