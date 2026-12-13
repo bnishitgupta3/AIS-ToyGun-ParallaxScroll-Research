@@ -65,7 +65,6 @@ function AddToCart({ accent, cartKey, name, price }) {
 function ProductCard({ p }) {
     const navigate = useNavigate();
     const [imgError, setImgError] = useState(false);
-    const [hoverFailed, setHoverFailed] = useState(false);
 
     // Colourways — a swatch row that swaps the photo on click. Only renders when
     // the product defines 2+ colours (see PRODUCTS.colors); single-colour tiles
@@ -77,17 +76,11 @@ function ProductCard({ p }) {
     const tint = activeColor && activeColor.tint ? { filter: activeColor.tint } : undefined;
 
     const main = baseImg ? asset("/assets/products/" + baseImg) : null;
-    const hoverName = activeColor && activeColor.hover
-        ? activeColor.hover
-        : baseImg
-            ? baseImg.replace(/\.(jpe?g|png|webp)$/i, "-hover.$1")
-            : null;
-    const hoverSrc = hoverName ? asset("/assets/products/" + hoverName) : null;
 
-    // Card photo SLIDER: the main photo + the hover photo. Arrows / swipe cycle
-    // through the shots WITHOUT leaving the card (#5); clicking the image, name
-    // or anywhere else on the card opens the product details page (#6).
-    const images = main && !imgError ? (hoverSrc && !hoverFailed ? [main, hoverSrc] : [main]) : [];
+    // Single card photo per colourway (the on-hover / second-photo swap was
+    // removed on request). The colour swatch below switches which photo shows;
+    // clicking the card opens the product details page.
+    const images = main && !imgError ? [main] : [];
     const n = images.length;
     const [idx, setIdx] = useState(0);
     // Switch colourway: reset to the first shot and clear stale load-error flags.
@@ -95,7 +88,6 @@ function ProductCard({ p }) {
         setColorIdx(i);
         setIdx(0);
         setImgError(false);
-        setHoverFailed(false);
     };
     const cur = n ? (((idx % n) + n) % n) : 0;
     const touchX = useRef(null);
@@ -146,7 +138,7 @@ function ProductCard({ p }) {
                             aria-hidden={i === cur ? undefined : "true"}
                             loading="lazy"
                             decoding="async"
-                            onError={() => (i === 0 ? setImgError(true) : setHoverFailed(true))}
+                            onError={() => setImgError(true)}
                             style={tint}
                             className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-500 ${i === cur ? "opacity-100" : "opacity-0"}`}
                         />
