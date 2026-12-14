@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useCart, PRODUCT_LOOKUP } from "@/lib/cart";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCart, PRODUCT_LOOKUP, colourKey } from "@/lib/cart";
 import { PRODUCTS } from "@/components/landing/ArsenalSection";
 import { asset } from "@/lib/asset";
 import { trackEvent } from "@/lib/analytics";
@@ -28,13 +28,21 @@ const MAX_UNITS = TIERS[TIERS.length - 1].units;
 const activeTier = (u) => TIERS.reduce((acc, t) => (u >= t.units ? t : acc), null);
 const nextTier = (u) => TIERS.find((t) => u < t.units) || null;
 
-function ProductCard({ p, qty, onAdd, onInc, onDec }) {
+function ProductCard({ p, qtys, setOne }) {
     const accent = p.accent;
     const comingSoon = p.comingSoon;
     // Colourways — a compact swatch row that swaps the photo (only when 2+ colours).
     const colors = Array.isArray(p.colors) && p.colors.length > 1 ? p.colors : null;
     const [colorIdx, setColorIdx] = useState(0);
     const activeColor = colors ? colors[colorIdx] : null;
+    // Each colour is its OWN cart line (colourKey), so a blue pick checks out as
+    // the blue variant instead of falling back to the base black. The badge +
+    // stepper track the SELECTED colour's count; the Panel lists every line.
+    const ck = colourKey(p.link, activeColor?.id);
+    const qty = qtys[ck] || 0;
+    const onAdd = () => setOne(ck, 1);
+    const onInc = () => setOne(ck, qty + 1);
+    const onDec = () => setOne(ck, qty - 1);
     const imgName = (activeColor && activeColor.image) || p.image;
     const img = imgName ? asset("/assets/products/" + imgName) : null;
     const tint = activeColor && activeColor.tint ? { filter: activeColor.tint } : undefined;
@@ -267,22 +275,44 @@ export default function BuildYourSquad({ packsRef }) {
     };
 
     const BY_LINK = useMemo(() => Object.fromEntries(PRODUCTS.map((p) => [p.link, p])), []);
-    const setOne = (link, q) =>
+    const setOne = (key, q) =>
         setQtys((prev) => {
             const n = { ...prev };
             const c = Math.max(0, q);
-            if (!c) delete n[link]; else n[link] = c;
+            if (!c) delete n[key]; else n[key] = c;
             return n;
         });
 
+    // qtys is keyed by a COLOUR-AWARE key (colourKey): the base link for the
+    // default colour, "link#blue" etc. for the others, so every colour is its own
+    // bundle line with the right name / image / Shopify variant. Resolve a key
+    // back to its product + colour for price / name / image.
+    const resolveKey = useCallback(
+        (key) => {
+            const [link, colorId] = String(key).split("#");
+            const product = BY_LINK[link];
+            if (!product) return null;
+            const colors = Array.isArray(product.colors) ? product.colors : null;
+            const color = colorId && colors ? colors.find((c) => c.id === colorId) : null;
+            const active = color || (colors && colors[0]) || null;
+            return {
+                name: color && color.id !== "smoke" ? `${product.name} · ${color.name}` : product.name,
+                image: (active && active.image) || product.image,
+                price: product.price || 0,
+                mrp: product.mrp || product.price || 0,
+            };
+        },
+        [BY_LINK],
+    );
+
     const units = useMemo(() => Object.values(qtys).reduce((s, q) => s + q, 0), [qtys]);
     const listSubtotal = useMemo(
-        () => Object.entries(qtys).reduce((s, [l, q]) => s + q * (BY_LINK[l]?.price || 0), 0),
-        [qtys, BY_LINK],
+        () => Object.entries(qtys).reduce((s, [k, q]) => s + q * (resolveKey(k)?.price || 0), 0),
+        [qtys, resolveKey],
     );
     const mrpTotal = useMemo(
-        () => Object.entries(qtys).reduce((s, [l, q]) => s + q * (BY_LINK[l]?.mrp || BY_LINK[l]?.price || 0), 0),
-        [qtys, BY_LINK],
+        () => Object.entries(qtys).reduce((s, [k, q]) => s + q * (resolveKey(k)?.mrp || 0), 0),
+        [qtys, resolveKey],
     );
     const pct = activeTier(units)?.pct || 0;
     const finalTotal = Math.round(listSubtotal * (1 - pct / 100));
@@ -291,8 +321,11 @@ export default function BuildYourSquad({ packsRef }) {
         () =>
             Object.entries(qtys)
                 .filter(([, q]) => q > 0)
-                .map(([l, q]) => ({ link: l, qty: q, name: BY_LINK[l]?.name, image: BY_LINK[l]?.image, price: BY_LINK[l]?.price || 0 })),
-        [qtys, BY_LINK],
+                .map(([k, q]) => {
+                    const r = resolveKey(k);
+                    return { link: k, qty: q, name: r?.name, image: r?.image, price: r?.price || 0 };
+                }),
+        [qtys, resolveKey],
     );
 
     const checkout = () => {
@@ -329,14 +362,7 @@ export default function BuildYourSquad({ packsRef }) {
                 <div className="mt-10 grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
                     <div className="grid grid-cols-2 content-start gap-4 self-start sm:grid-cols-2 lg:col-span-2">
                         {PRODUCTS.filter((p) => p.link !== "/product/crimson").map((p) => (
-                            <ProductCard
-                                key={p.link}
-                                p={p}
-                                qty={qtys[p.link] || 0}
-                                onAdd={() => setOne(p.link, 1)}
-                                onInc={() => setOne(p.link, (qtys[p.link] || 0) + 1)}
-                                onDec={() => setOne(p.link, (qtys[p.link] || 0) - 1)}
-                            />
+                            <ProductCard key={p.link} p={p} qtys={qtys} setOne={setOne} />
                         ))}
                     </div>
                     <div className="lg:sticky lg:top-24 lg:self-start">
