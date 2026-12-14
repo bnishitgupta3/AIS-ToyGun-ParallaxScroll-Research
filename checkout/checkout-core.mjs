@@ -23,7 +23,7 @@ export const PRODUCTS = {
         title: "MP5K Water Gun/Blaster",
         variantName: "Default Title",
         sku: "UYP-MP5K",
-        image: "https://cdn.shopify.com/s/files/1/1096/6302/7486/files/mp5k.jpg?v=1791187095",
+        image: "https://cdn.shopify.com/s/files/1/1096/6302/7486/files/mp5k_02a3a691-5966-4e6e-ab7e-52cd177bd97f.jpg?v=1797228283",
     },
     m416: {
         variantId: "60140951830814",
@@ -33,7 +33,7 @@ export const PRODUCTS = {
         title: "M416 Water Gun/Blaster",
         variantName: "Default Title",
         sku: "UYP-M416",
-        image: "https://cdn.shopify.com/s/files/1/1096/6302/7486/files/m416.jpg?v=1791187097",
+        image: "https://cdn.shopify.com/s/files/1/1096/6302/7486/files/m416_dfa39a6b-a4c0-4dff-9f27-8bd5e14c2c3a.jpg?v=1797228284",
     },
     // Blue colourway variants (added 2026-12-13). Same products, the "Blue"
     // variant of the Colour option. Additive: the mp5k/m416 keys above are
@@ -46,7 +46,7 @@ export const PRODUCTS = {
         title: "MP5K Water Gun/Blaster",
         variantName: "Blue",
         sku: "UYP-MP5K-BLUE",
-        image: "https://cdn.shopify.com/s/files/1/1096/6302/7486/files/mp5k-blue.jpg?v=1797165656",
+        image: "https://cdn.shopify.com/s/files/1/1096/6302/7486/files/mp5k-blue_53e5b443-d758-4a42-a724-00cc42e94202.jpg?v=1797168013",
     },
     "m416-blue": {
         variantId: "61436403417374",
@@ -56,7 +56,7 @@ export const PRODUCTS = {
         title: "M416 Water Gun/Blaster",
         variantName: "Blue",
         sku: "UYP-M416-BLUE",
-        image: "https://cdn.shopify.com/s/files/1/1096/6302/7486/files/m416-blue.jpg?v=1797165656",
+        image: "https://cdn.shopify.com/s/files/1/1096/6302/7486/files/m416-blue_6900d9f2-4b8f-4289-b73a-c0699e226ed7.jpg?v=1797168013",
     },
     // crimson is coming-soon / not buyable yet — intentionally omitted.
 };
