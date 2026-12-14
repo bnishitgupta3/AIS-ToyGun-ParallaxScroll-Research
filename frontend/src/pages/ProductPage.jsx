@@ -494,21 +494,10 @@ function ZoomModal({ images, index, setIndex, onClose, tint }) {
 /* Image gallery with thumbnails. The main image opens the zoom lightbox on tap,
    and flips to the prev/next image on a horizontal drag/swipe (mouse, touch or
    pen — via pointer events), the on-image arrows, the arrow keys, or thumbnails. */
-function Gallery({ product, images, tint, syncImage }) {
+function Gallery({ product, images, tint }) {
     const [active, setActive] = useState(0);
     const [zoomOpen, setZoomOpen] = useState(false);
     const srcs = images.map(productImg);
-    // Colourway sync: when the shopper picks a colour swatch (in BuyBox), jump
-    // the main image to that colour's photo. Thumbnails/arrows still work after.
-    useEffect(() => {
-        if (!syncImage) {
-            return;
-        }
-        const i = images.indexOf(syncImage);
-        if (i >= 0) {
-            setActive(i);
-        }
-    }, [syncImage, images]);
     const multi = srcs.length > 1;
     const go = (dir) => setActive((i) => (i + dir + srcs.length) % srcs.length);
 
@@ -685,6 +674,14 @@ export default function ProductPage() {
     const pdpCartName = colors && colors[colorIdx] && colors[colorIdx].id !== "smoke"
         ? `${product.name} · ${colors[colorIdx].name}`
         : product.name;
+    // Colour-specific gallery: only the selected colour's photo(s), so the other
+    // colour never appears while viewing one. Shared non-colour shots (the cutout)
+    // stay with the default/first colour, which they match.
+    const colourImages = colors ? colors.map((c) => c.image) : [];
+    const sharedGallery = details.gallery.filter((g) => !colourImages.includes(g));
+    const galleryImages = colors
+        ? (colorIdx === 0 ? [colors[colorIdx].image, ...sharedGallery] : [colors[colorIdx].image])
+        : details.gallery;
     const summary = getReviewSummary(link);
     const reviews = getReviews(link);
 
@@ -698,7 +695,7 @@ export default function ProductPage() {
                 {/* Mobile: title above the pics (heading -> pics -> price order). */}
                 <ProductHeader product={product} className="mb-5 lg:hidden" />
                 <div ref={buyRef} className="grid gap-6 lg:grid-cols-2 lg:gap-14">
-                    <Gallery product={product} images={details.gallery} tint={colorTint} syncImage={colors ? colors[colorIdx].image : null} />
+                    <Gallery key={colorIdx} product={product} images={galleryImages} tint={colorTint} />
                     <BuyBox product={product} details={details} colors={colors} colorIdx={colorIdx} onPickColor={setColorIdx} />
                 </div>
             </section>
