@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { useCart, PRODUCT_LOOKUP, CATALOG } from "@/lib/cart";
+import { useCart, PRODUCT_LOOKUP } from "@/lib/cart";
 import { scrollToSection } from "@/lib/scrollToSection";
 import { asset } from "@/lib/asset";
 import { startCheckout } from "@/lib/checkout";
@@ -128,10 +128,15 @@ export default function BuyNowSheet({ open, product, onClose }) {
             : (info.price || 0) * qty;
         return { key, qty, gross, ...info };
     });
-    // Cross-sell — every catalogue product NOT already in the cart. Standard
-    // D2C mini-cart upsell (Away / Warby Parker / Allbirds): let the shopper
-    // build their loadout without leaving the drawer, lifting AOV + conversion.
-    const crossSell = CATALOG.filter((p) => !(items[p.key] > 0));
+    // Cross-sell — "similar items" to finish the loadout, straight from the
+    // drawer (standard D2C mini-cart upsell: Away / Warby Parker / Allbirds,
+    // lifting AOV + conversion). Pool = every buyable colourway (black + the new
+    // Hydro Blue) plus the coming-soon gun, minus whatever's already in the cart,
+    // capped so the drawer stays tidy. Each row carries a photo + price.
+    const crossSell = Object.entries(PRODUCT_LOOKUP)
+        .filter(([key, v]) => !v.bundle && !(items[key] > 0))
+        .map(([key, v]) => ({ key, ...v }))
+        .slice(0, 3);
     // Lock body scroll while open; close on ESC. Adding "sheet-open" to body
     // lets global chrome (nav, section dots) hide itself via CSS.
     // Reset the scroll body to the top every time the drawer opens, so reopening
@@ -412,26 +417,27 @@ export default function BuyNowSheet({ open, product, onClose }) {
                                         key={p.key}
                                         className="flex items-center gap-3 rounded-2xl border border-[#1a1a1a]/10 p-2.5"
                                     >
-                                        <span
-                                            className="grid h-11 w-11 shrink-0 place-items-center rounded-xl"
+                                        <div
+                                            className="relative grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-xl border border-[#1a1a1a]/10"
                                             style={{ background: `${p.accent}14` }}
-                                            aria-hidden="true"
                                         >
-                                            <span
-                                                className="h-2.5 w-6 rounded-full"
-                                                style={{ background: p.accent }}
-                                            />
-                                        </span>
+                                            <CutoutThumb file={p.image} className="w-10 -rotate-6 drop-shadow-[0_4px_6px_rgba(0,0,0,0.18)]" />
+                                        </div>
                                         <div className="min-w-0 flex-1">
                                             <Link
-                                                to={p.key}
+                                                to={p.key.split("#")[0]}
                                                 onClick={onClose}
                                                 className="block truncate font-instrument text-[16px] leading-tight text-[#1a1a1a] underline-offset-2 transition hover:underline"
                                             >
                                                 {p.name}
                                             </Link>
-                                            <div className="font-inter text-[10px] font-medium uppercase tracking-[0.2em] text-[#1a1a1a]/45">
-                                                {p.sub}
+                                            <div className="mt-0.5 flex items-center gap-2">
+                                                {!p.comingSoon && (
+                                                    <span className="font-inter text-[13px] font-bold text-[#1a1a1a]">{inr(p.price)}</span>
+                                                )}
+                                                <span className="truncate font-inter text-[10px] font-medium uppercase tracking-[0.2em] text-[#1a1a1a]/45">
+                                                    {p.sub}
+                                                </span>
                                             </div>
                                         </div>
                                         {p.comingSoon ? (
