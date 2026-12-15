@@ -727,7 +727,7 @@ export default function ProductPage() {
                             ))}
                         </dl>
                         {product.stats.some((s) => /\*/.test(s.value)) && (
-                            <p className="mt-3 font-inter text-[11px] text-[#1a1a1a]/40">* Play time varies with fire rate and fill level.</p>
+                            <p className="mt-3 font-inter text-[11px] text-[#1a1a1a]/40">* Play time varies with usage and fill level.</p>
                         )}
                     </div>
                     <div>

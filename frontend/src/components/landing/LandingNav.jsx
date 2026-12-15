@@ -28,7 +28,7 @@ const PRODUCT_NAV = PRODUCTS.map((p) => ({
 /* "Experience" dropdown → the immersive 3-D product pages (launched SKUs). */
 const EXPERIENCE_NAV = [
     { name: "MP5K",         to: "/product/mp5k/3d", image: asset("/assets/products/mp5k.jpg"), sub: "3-D showcase" },
-    { name: "M416 Water X", to: "/product/m416/3d", image: asset("/assets/products/m416.jpg"), sub: "3-D showcase" },
+    { name: "M416", to: "/product/m416/3d", image: asset("/assets/products/m416.jpg"), sub: "3-D showcase" },
 ];
 
 /* "Support" dropdown → help pages. Icon-based rows (no product thumbnail). */

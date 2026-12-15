@@ -121,13 +121,13 @@ export const PRODUCTS = [
         stats: [
             { label: "Range", value: "8-10 m" },
             { label: "Tank", value: "300 ml" },
-            { label: "Fire Rate", value: "5 /s" },
-            { label: "Play Time", value: "45 min*" },
+            { label: "Battery", value: "500mAh" },
+            { label: "Play Time", value: "3-4 hrs*" },
         ],
     },
     {
         id: "p1",
-        name: "M416 Water X",
+        name: "M416",
         tagline: "Fully Electric · Automatic · Trigger-Only",
         link: "/product/m416",
         image: "m416.jpg",
@@ -142,8 +142,8 @@ export const PRODUCTS = [
         stats: [
             { label: "Range", value: "8-10 m" },
             { label: "Tank", value: "300 ml" },
-            { label: "Fire Rate", value: "5 /s" },
-            { label: "Play Time", value: "45 min*" },
+            { label: "Battery", value: "500mAh" },
+            { label: "Play Time", value: "3-4 hrs*" },
         ],
     },
     {
@@ -172,7 +172,7 @@ export const PRODUCTS = [
  *
  *   ┌──────────────────────────────────────────────┐
  *   │  /// The Arsenal              (eyebrow)        │
- *   │  [badge]  M416 Water X  tagline   (heading)   │  ← ABOVE gun
+ *   │  [badge]  M416  tagline   (heading)   │  ← ABOVE gun
  *   │                                                │
  *   │            [ centered 3D gun ]                 │  ← fixed canvas
  *   │                                                │
@@ -477,7 +477,7 @@ export default function ArsenalSection({ arsenalRef, onSelect, activeIndex = 0 }
                 <div className="pointer-events-none absolute left-full top-1/2 ml-2 hidden -translate-y-1/2 items-center gap-1 text-[#f97316] lg:flex">
                     <DottedArrow className="shrink-0" />
                     <span className="font-instrument -rotate-3 whitespace-nowrap text-[15px] font-bold">
-                        pick your weapon
+                        pick your blaster
                     </span>
                 </div>
                 {PRODUCTS.map((p, i) => (

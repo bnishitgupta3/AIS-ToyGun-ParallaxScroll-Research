@@ -91,7 +91,7 @@ const MARQUEE_ITEMS = [
     { t: "BIS certified", hot: true },
     { t: "10+ quality checks" },
     { t: "300ml drum-fed tank" },
-    { t: "Up to 45 min play time" },
+    { t: "Up to 3-4 hrs play time" },
 ];
 const MARQUEE_REEL = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
 

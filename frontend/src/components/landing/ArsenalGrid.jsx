@@ -301,7 +301,7 @@ export default function ArsenalGrid({ arsenalRef }) {
         >
             <div className="mx-auto max-w-7xl">
                 <h2 className="font-instrument text-[clamp(40px,7vw,84px)] leading-[0.9] text-[#1a1a1a]">
-                    Pick your <span className="text-shimmer">weapon</span>.
+                    Pick your <span className="text-shimmer">blaster</span>.
                 </h2>
 
                 <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:max-w-4xl">

@@ -71,9 +71,9 @@ const META = {
             "The Up Your Play MP5K: an electric, drum-fed, full-auto water gun engineered for long range and relentless soaking.",
     },
     "/product/m416": {
-        title: "M416 Water X · Long-Range Water Gun · Up Your Play",
+        title: "M416 · Long-Range Water Gun · Up Your Play",
         description:
-            "The Up Your Play M416 Water X: long-range, drum-mag, precision water gun built for backyard dominance.",
+            "The Up Your Play M416: long-range, drum-mag, precision water gun built for backyard dominance.",
     },
     "/product/crimson": {
         title: "Crimson Blaster · High-Velocity Gel Blaster · Up Your Play",

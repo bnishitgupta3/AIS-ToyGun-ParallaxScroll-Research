@@ -29,7 +29,7 @@ const WORDS = [
 const STAT_COLORS = ["#F8F31A", "#F8290A", "#F8F31A", "#F8290A"];
 const STATS = [
     { value: "10 m", label: "Max Range" },
-    { value: "5 /s", label: "Peak Fire Rate" },
+    { value: "3-4 hrs", label: "Play Time" },
     { value: "2×", label: "More Capacity" },
     { value: "100%", label: "Electric Drive" },
 ];

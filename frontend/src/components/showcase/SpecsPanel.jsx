@@ -2,13 +2,12 @@ import ProductActions from "@/components/showcase/ProductActions";
 import PriceTag from "@/components/PriceTag";
 
 /* Real MP5K product specs. The * on PLAY TIME mirrors the industry pattern
-   (EVs quote "up to X" range; we quote "up to 45 min" play time and explain
+   (EVs quote "up to X" range; we quote "up to 3-4 hrs" play time and explain
    the test conditions in a footnote below the table). */
 const specs = [
-    { label: "PLAY TIME",     value: "45 min*",        id: "spec-playtime" },
+    { label: "PLAY TIME",     value: "3-4 hrs*",       id: "spec-playtime" },
     { label: "RANGE",         value: "8-10 m",         id: "spec-range" },
-    { label: "FIRE RATE",     value: "5 shots/sec",    id: "spec-rate" },
-    { label: "BATTERY",       value: "3.7V Rechargeable", id: "spec-battery" },
+    { label: "BATTERY",       value: "3.7V 500mAh",    id: "spec-battery" },
     { label: "TANK CAPACITY", value: "300 ml",         id: "spec-capacity" },
     { label: "MODE",          value: "Automatic",      id: "spec-mode" },
 ];
@@ -85,7 +84,7 @@ export default function SpecsPanel() {
                     low-contrast; framed as "up to / optimal" so it covers
                     real-world play (no one holds the trigger non-stop). */}
                 <p className="mt-3 text-[10px] leading-snug text-zinc-400">
-                    *Up to 45 min under optimal conditions. Real-world play
+                    *Up to 3-4 hrs under optimal conditions. Real-world play
                     time varies with usage, temperature and refills.
                 </p>
 

@@ -461,7 +461,7 @@ export default function ProductShowcaseTemplate({ product: rawProduct }) {
                                     when at least one spec value contains *. */}
                                 {product.specs.some((s) => /\*/.test(s.value)) && (
                                     <p className="mt-3 text-[10px] leading-snug text-zinc-400">
-                                        *Up to 45 min under optimal conditions.
+                                        *Up to 3-4 hrs under optimal conditions.
                                         Real-world play time varies with usage,
                                         temperature and refills.
                                     </p>

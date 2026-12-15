@@ -19,27 +19,27 @@ export const PRODUCT_DETAILS = {
             { icon: "bolt", title: "Zero pumping", text: "Fully electric drive. Pull the trigger and soak, that is it." },
             { icon: "drum", title: "300ml drum tank", text: "Drum-fed reservoir for long bursts between refills." },
             { icon: "target", title: "8 to 10m range", text: "Reaches across the lawn, the pool or the rooftop." },
-            { icon: "battery", title: "45 min of play", text: "Rechargeable battery keeps the whole squad soaked." },
+            { icon: "battery", title: "Rechargeable 3.7V 500mAh", text: "3 to 4 hours of play per charge, topped up over USB." },
         ],
         whatsInBox: ["MP5K water blaster", "300ml drum tank", "USB charging cable", "Quick-start guide"],
         faq: [
             { q: "Does it need pumping or manual priming?", a: "Neither. It is fully electric with a built-in rechargeable battery, charged over USB. Just pull the trigger." },
             { q: "How far does it shoot?", a: "Roughly 8 to 10 metres, depending on the fill level and the angle you hold it at." },
             { q: "Is it safe for kids?", a: "Recommended for ages 8+ with adult supervision. It fires water only." },
-            { q: "How long does one charge last?", a: "About 45 minutes of active play on a full charge." },
+            { q: "How long does one charge last?", a: "About 3 to 4 hours of active play on a full charge." },
         ],
     },
     "/product/m416": {
         gallery: ["m416.jpg", "m416-blue.jpg", "cutout/m416.webp"],
         overview:
-            "The M416 Water X is a rapid-fire electric water blaster made for backyard battles and Holi mornings. Drum-fed, trigger-only and fully electric, it keeps the stream coming so you can keep the whole crew drenched all summer long.",
+            "The M416 is a rapid-fire electric water blaster made for backyard battles and Holi mornings. Drum-fed, trigger-only and fully electric, it keeps the stream coming so you can keep the whole crew drenched all summer long.",
         highlights: [
             { icon: "bolt", title: "Electric auto-fire", text: "No pumping or priming. Pull and hold to keep firing." },
             { icon: "drum", title: "300ml drum tank", text: "A generous drum means fewer trips to refill." },
             { icon: "target", title: "8 to 10m range", text: "Plenty of reach for lawns, terraces and pool decks." },
-            { icon: "battery", title: "45 min of play", text: "Rechargeable over USB, ready for the next round fast." },
+            { icon: "battery", title: "Rechargeable 3.7V 500mAh", text: "3 to 4 hours of play per charge, USB rechargeable." },
         ],
-        whatsInBox: ["M416 Water X blaster", "300ml drum tank", "USB charging cable", "Quick-start guide"],
+        whatsInBox: ["M416 blaster", "300ml drum tank", "USB charging cable", "Quick-start guide"],
         faq: [
             { q: "Do I need to pump it?", a: "No. It is fully electric and trigger-only, with a rechargeable battery charged over USB." },
             { q: "How far does it shoot?", a: "Around 8 to 10 metres depending on fill and angle." },

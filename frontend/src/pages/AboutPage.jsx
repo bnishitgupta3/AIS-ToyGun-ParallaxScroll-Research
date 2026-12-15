@@ -22,7 +22,7 @@ const VALUES = [
     },
     {
         title: "Engineered to thrill",
-        body: "Drum-fed magazines, electric drives and calibrated pressure systems deliver the range, accuracy and fire-rate that turn a splash into an experience.",
+        body: "Drum-fed magazines, electric drives and calibrated pressure systems deliver the range, accuracy and power that turn a splash into an experience.",
     },
     {
         title: "Built for the field",
@@ -103,7 +103,7 @@ export default function AboutPage() {
                             Ready to gear up?
                         </h2>
                         <p className="mt-3 font-inter text-[15px] text-[#1a1a1a]/60">
-                            Explore the arsenal and find your weapon.
+                            Explore the arsenal and find your blaster.
                         </p>
                     </div>
                     <Link

@@ -7,7 +7,7 @@ import { asset } from "@/lib/asset";
 const NAV_LINKS = {
     Products: [
         { label: "MP5K", to: "/product/mp5k" },
-        { label: "M416 Water X", to: "/product/m416" },
+        { label: "M416", to: "/product/m416" },
         { label: "Crimson Blaster", to: "/product/crimson" },
     ],
     Company: [
