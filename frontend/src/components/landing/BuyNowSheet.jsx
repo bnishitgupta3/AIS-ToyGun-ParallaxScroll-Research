@@ -370,37 +370,6 @@ export default function BuyNowSheet({ open, product, onClose }) {
 
                     {/* (Subtotal now lives in the sticky action bar below.) */}
 
-                    {/* ── Anticipation flourish (only when cart is empty —
-                          when there ARE items the focus belongs on the list) ── */}
-                    {!hasItems && (
-                        <>
-                            <div className="mt-8 w-full max-w-[260px]">
-                                <div className="mb-2 flex items-center justify-between font-nokia text-[10px] uppercase tracking-[0.25em] text-[#1a1a1a]/45">
-                                    <span>Pressure building</span>
-                                    <span>2026</span>
-                                </div>
-                                <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#1a1a1a]/10">
-                                    <div className="buy-now-charge h-full rounded-full bg-[#F8290A]" />
-                                </div>
-                            </div>
-
-                            <ul className="mt-9 space-y-3 font-inter text-[14px] text-[#1a1a1a]/75">
-                                <li className="flex items-start gap-2.5">
-                                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F8290A]" />
-                                    Early-access pricing for everyone on the list
-                                </li>
-                                <li className="flex items-start gap-2.5">
-                                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F8290A]" />
-                                    Free shipping across India, no minimum
-                                </li>
-                                <li className="flex items-start gap-2.5">
-                                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F8290A]" />
-                                    First refills bundled, while stocks last
-                                </li>
-                            </ul>
-                        </>
-                    )}
-
                     {/* ── Cross-sell / "you might also like" quick-add ──
                           Add the OTHER blasters straight from the cart. A
                           launched product gets a one-tap "+ Add"; the pre-launch
