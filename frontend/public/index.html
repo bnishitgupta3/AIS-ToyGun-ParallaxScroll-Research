@@ -77,6 +77,24 @@
             "url": "https://upyourplay.in"
         }
         </script>
+
+        <!-- ── Shopflo bridge SDK ──
+             Opens checkout as an in-page overlay (iframe) instead of a full-page
+             redirect to checkout.shopflo.co. m_id is the PUBLIC merchant id (safe
+             in client code; the secret API key lives only in the checkout Lambda).
+             The guard skips a second inject when a bridge tag already exists, so
+             react-snap's prerendered HTML cannot double-load the SDK on the client. -->
+        <script>
+            (function (f, l, o, j, s, d, k) {
+                f[o] = f[o] || { m_id: s };
+                if (l.querySelector('script[src*="bridge.shopflo.com"]')) return;
+                d = l.createElement(j);
+                d.async = 1;
+                d.src = "https://bridge.shopflo.com/v2/shopflo.js";
+                k = l.getElementsByTagName(j)[0];
+                k.parentNode.insertBefore(d, k);
+            })(window, document, "Shopflo", "script", "b28d3ffd-b08e-4389-88b3-3c6f4adbd922");
+        </script>
     </head>
     <body class="loading">
         <noscript>You need to enable JavaScript to run this app.</noscript>

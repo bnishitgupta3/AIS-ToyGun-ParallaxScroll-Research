@@ -1,10 +1,13 @@
-/* ── Shopflo headless checkout handoff (Token API + redirect) ──
+/* ── Shopflo headless checkout handoff (Token API + in-page overlay) ──
    Flow (validated against Shopflo's V2 Token API, 2026-10-23):
-     1. get/reuse an sf_session_id (UUID, valid ~30 min) for attribution
+     1. get an sf_session_id — from the Shopflo bridge SDK when it is on the page
+        (index.html loads bridge.shopflo.com), else a self-minted UUID (~30 min)
      2. POST the cart STRUCTURE + session id to our serverless endpoint
         (AWS Lambda checkout/lambda.mjs), which holds the SECRET api key and calls
         Shopflo's Token API to mint a checkout_url
-     3. redirect the browser to that checkout_url (Shopflo hosted checkout)
+     3. open that checkout_url in Shopflo's in-page OVERLAY via the bridge SDK
+        (window.Shopflo.openFloCheckout). If the SDK isn't present, hand the
+        caller a { redirectUrl } so it falls back to a full-page redirect.
    After payment Shopflo returns to /thank-you?order_id=..&checkout_id=..; on
    exit/back it returns to our home. No secret ever touches the browser.
 
@@ -51,9 +54,26 @@ function uuid() {
     });
 }
 
-// One session id per ~30 min window, reused across checkout attempts so Shopflo
-// can aggregate the funnel.
+// Session id for Shopflo attribution + the overlay checkout. When the Shopflo
+// bridge SDK is on the page (index.html), use ITS session id so Shopflo mints the
+// overlay against the same session. Otherwise fall back to a self-minted UUID so
+// the redirect path still works (SDK not loaded yet, blocked, or prerender).
 function getSessionId() {
+    try {
+        const sf = typeof window !== "undefined" ? window.Shopflo : null;
+        if (sf && typeof sf.getSessionId === "function") {
+            const sdkId = sf.getSessionId();
+            if (sdkId) return String(sdkId);
+        }
+    } catch {
+        /* SDK not ready — fall through to the self-minted id */
+    }
+    return getFallbackSessionId();
+}
+
+// Self-minted UUID, one per ~30 min window, reused across attempts so Shopflo can
+// still aggregate the funnel when the bridge SDK isn't present.
+function getFallbackSessionId() {
     try {
         const raw = sessionStorage.getItem(SESSION_KEY);
         if (raw) {
@@ -109,7 +129,8 @@ function toTrustedCart(items) {
 }
 
 /* Start a Shopflo checkout for the site cart `items`.
-   Returns { redirectUrl } for the caller to navigate to. */
+   Returns { handled: true } when the bridge SDK opened the in-page overlay, or
+   { redirectUrl } when the SDK isn't present (caller does a full-page redirect). */
 export async function startShopfloCheckout(items) {
     const endpoint = resolveCheckoutEndpoint();
     if (!endpoint) {
@@ -131,6 +152,18 @@ export async function startShopfloCheckout(items) {
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data || !data.checkoutUrl) {
         throw new Error((data && data.error) || "Could not start Shopflo checkout. Please try again.");
+    }
+
+    // Prefer Shopflo's in-page overlay (iframe) via the bridge SDK; if it isn't
+    // on the page, hand the caller a redirect URL so checkout still works.
+    try {
+        const sf = typeof window !== "undefined" ? window.Shopflo : null;
+        if (sf && typeof sf.openFloCheckout === "function") {
+            sf.openFloCheckout(data.checkoutUrl);
+            return { handled: true };
+        }
+    } catch {
+        /* overlay failed to open — fall back to redirect */
     }
     return { redirectUrl: data.checkoutUrl };
 }
