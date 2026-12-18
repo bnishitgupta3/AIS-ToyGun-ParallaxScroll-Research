@@ -25,7 +25,7 @@ export const PRODUCT_DETAILS = {
         faq: [
             { q: "Does it need pumping or manual priming?", a: "Neither. It is fully electric with a built-in rechargeable battery, charged over USB. Just pull the trigger." },
             { q: "How far does it shoot?", a: "Roughly 8 to 10 metres, depending on the fill level and the angle you hold it at." },
-            { q: "Is it safe for kids?", a: "Recommended for ages 8+ with adult supervision. It fires water only." },
+            { q: "Is it safe for kids?", a: "Recommended for ages 3+ with adult supervision. It fires water only." },
             { q: "How long does one charge last?", a: "About 3 to 4 hours of active play on a full charge." },
         ],
     },
@@ -43,7 +43,7 @@ export const PRODUCT_DETAILS = {
         faq: [
             { q: "Do I need to pump it?", a: "No. It is fully electric and trigger-only, with a rechargeable battery charged over USB." },
             { q: "How far does it shoot?", a: "Around 8 to 10 metres depending on fill and angle." },
-            { q: "What age is it for?", a: "Best for ages 8+ with adult supervision. Water only." },
+            { q: "What age is it for?", a: "Best for ages 3+ with adult supervision. Water only." },
             { q: "Can I use it in a pool?", a: "Yes, refill straight from the pool and keep firing. Dry the battery compartment after play." },
         ],
     },
