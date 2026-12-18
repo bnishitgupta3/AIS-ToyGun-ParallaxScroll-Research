@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { useLocation } from "react-router-dom";
 
 /* Floating WhatsApp support button.
 
@@ -18,16 +19,31 @@ const NUMBER = String(process.env.REACT_APP_WHATSAPP_NUMBER || "918019995480").r
 const PREFILL = "Hi Up Your Play! I have a question.";
 
 export default function WhatsAppButton() {
-    const [ready, setReady] = useState(false);
+    const { pathname } = useLocation();
+    const isHome = pathname === "/";
+    const [show, setShow] = useState(false);
 
-    // Small entrance delay so the button eases in after the page settles
-    // instead of fighting the hero for attention on first paint.
+    // Hidden over the homepage hero, easing in once the visitor scrolls past it
+    // (so it never covers the hero). On every other page there is no hero, so it
+    // just settles in shortly after load. Effect bodies are block-wrapped so a
+    // returned value is never mis-called as cleanup on mobile.
     useEffect(() => {
-        const t = setTimeout(() => setReady(true), 900);
-        return () => {
-            clearTimeout(t);
+        if (!isHome) {
+            const t = setTimeout(() => setShow(true), 600);
+            return () => {
+                clearTimeout(t);
+            };
+        }
+        const onScroll = () => {
+            // reveal once roughly past the first screen (the hero)
+            setShow(window.scrollY > window.innerHeight * 0.85);
         };
-    }, []);
+        onScroll(); // handle a reload that is already scrolled down
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => {
+            window.removeEventListener("scroll", onScroll);
+        };
+    }, [isHome]);
 
     if (typeof document === "undefined" || !NUMBER) {
         return null;
@@ -42,8 +58,8 @@ export default function WhatsAppButton() {
             rel="noopener noreferrer"
             aria-label="Chat with us on WhatsApp"
             title="Chat with us on WhatsApp"
-            className={`brutal brutal-press fixed bottom-5 right-5 z-[55] flex h-14 w-14 items-center justify-center gap-2 rounded-full bg-[#25D366] text-white transition-all duration-300 sm:h-auto sm:w-auto sm:px-5 sm:py-3.5 ${
-                ready ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
+            className={`brutal brutal-press fixed bottom-24 right-5 z-[55] flex h-14 w-14 items-center justify-center gap-2 rounded-full bg-[#25D366] text-white transition-all duration-300 sm:h-auto sm:w-auto sm:px-5 sm:py-3.5 ${
+                show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
             }`}
         >
             <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" className="shrink-0" aria-hidden="true">
