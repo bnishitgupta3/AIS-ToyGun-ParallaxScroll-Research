@@ -26,6 +26,8 @@ import { startCheckout } from "@/lib/checkout";
 
 const inr = (n) => "₹" + Number(n).toLocaleString("en-IN");
 const productImg = (f) => asset("/assets/products/" + f);
+// A gallery entry can be a photo or an .mp4 clip; detect the clip by extension.
+const isVideo = (s) => /\.(mp4|webm)(\?|$)/i.test(String(s));
 const launchSource = (name) =>
     "launch-" + (name || "product").toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
@@ -434,6 +436,7 @@ function ZoomModal({ images, index, setIndex, onClose, tint }) {
                     onClick={(e) => {
                         e.stopPropagation();
                         if (swipe.current.swiped) { swipe.current.swiped = false; return; }
+                        if (isVideo(images[index])) return; // let the video's own controls handle clicks
                         setZoom((z) => !z);
                     }}
                     onMouseMove={(e) => { if (zoom) track(e.clientX, e.clientY); }}
@@ -457,14 +460,27 @@ function ZoomModal({ images, index, setIndex, onClose, tint }) {
                     className={`relative max-h-[82vh] overflow-hidden rounded-2xl ${zoom ? "cursor-zoom-out" : "cursor-zoom-in"}`}
                     style={{ touchAction: zoom ? "none" : "pan-y" }}
                 >
-                    <img
-                        src={images[index]}
-                        alt=""
-                        draggable="false"
-                        className="max-h-[82vh] w-auto select-none bg-[#f1f0ed] object-contain transition-transform duration-200"
-                        style={{ transform: zoom ? "scale(2.4)" : "scale(1)", transformOrigin: `${origin.x}% ${origin.y}%`, ...(tint || {}) }}
-                    />
-                    {!zoom && (
+                    {isVideo(images[index]) ? (
+                        <video
+                            key={images[index]}
+                            src={images[index]}
+                            autoPlay
+                            muted
+                            loop
+                            playsInline
+                            controls
+                            className="max-h-[82vh] w-auto select-none bg-black object-contain"
+                        />
+                    ) : (
+                        <img
+                            src={images[index]}
+                            alt=""
+                            draggable="false"
+                            className="max-h-[82vh] w-auto select-none bg-[#f1f0ed] object-contain transition-transform duration-200"
+                            style={{ transform: zoom ? "scale(2.4)" : "scale(1)", transformOrigin: `${origin.x}% ${origin.y}%`, ...(tint || {}) }}
+                        />
+                    )}
+                    {!zoom && !isVideo(images[index]) && (
                         <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-black/55 px-3 py-1 font-inter text-[11px] font-semibold text-white">Tap to zoom</span>
                     )}
                 </div>
@@ -477,11 +493,20 @@ function ZoomModal({ images, index, setIndex, onClose, tint }) {
                             key={img}
                             type="button"
                             onClick={() => { setIndex(i); setZoom(false); }}
-                            aria-label={`Image ${i + 1}`}
-                            className="h-14 w-14 overflow-hidden rounded-lg border-2 bg-[#f1f0ed] transition"
+                            aria-label={isVideo(img) ? "Play video" : `Image ${i + 1}`}
+                            className="relative h-14 w-14 overflow-hidden rounded-lg border-2 bg-[#f1f0ed] transition"
                             style={{ borderColor: i === index ? "#fff" : "rgba(255,255,255,0.25)" }}
                         >
-                            <img src={img} alt="" style={tint} className="h-full w-full object-contain p-1" />
+                            {isVideo(img) ? (
+                                <>
+                                    <video src={img} muted playsInline preload="metadata" className="h-full w-full bg-[#18181b] object-cover" />
+                                    <span className="pointer-events-none absolute inset-0 grid place-items-center text-white">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                                    </span>
+                                </>
+                            ) : (
+                                <img src={img} alt="" style={tint} className="h-full w-full object-contain p-1" />
+                            )}
                         </button>
                     ))}
                 </div>
@@ -541,7 +566,20 @@ function Gallery({ product, images, tint }) {
                 className="brutal-accent group relative block aspect-square w-full cursor-zoom-in select-none overflow-hidden rounded-3xl bg-[#f1f0ed]"
                 style={{ "--accent": product.accent, touchAction: "pan-y" }}
             >
-                <img src={srcs[active]} alt={`${product.name} view ${active + 1}`} draggable="false" style={tint} className="pointer-events-none h-full w-full select-none object-contain p-6" />
+                {isVideo(srcs[active]) ? (
+                    <video
+                        key={srcs[active]}
+                        src={srcs[active]}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="metadata"
+                        className="pointer-events-none h-full w-full select-none bg-[#18181b] object-contain"
+                    />
+                ) : (
+                    <img src={srcs[active]} alt={`${product.name} view ${active + 1}`} draggable="false" style={tint} className="pointer-events-none h-full w-full select-none object-contain p-6" />
+                )}
                 {product.comingSoon && (
                     <span className="absolute left-4 top-4 rounded-full px-3 py-1 font-inter text-[11px] font-bold uppercase tracking-[0.18em] text-white" style={{ background: product.accent }}>
                         Coming soon
@@ -581,11 +619,22 @@ function Gallery({ product, images, tint }) {
                         key={images[i]}
                         type="button"
                         onClick={() => setActive(i)}
-                        aria-label={`View image ${i + 1}`}
-                        className="aspect-square w-20 overflow-hidden rounded-xl border-2 bg-[#f1f0ed] transition"
+                        aria-label={isVideo(img) ? "Play field-test video" : `View image ${i + 1}`}
+                        className="relative aspect-square w-20 overflow-hidden rounded-xl border-2 bg-[#f1f0ed] transition"
                         style={{ borderColor: i === active ? product.accent : "rgba(0,0,0,0.1)" }}
                     >
-                        <img src={img} alt="" style={tint} className="h-full w-full object-contain p-1.5" />
+                        {isVideo(img) ? (
+                            <>
+                                <video src={img} muted playsInline preload="metadata" className="h-full w-full bg-[#18181b] object-cover" />
+                                <span className="pointer-events-none absolute inset-0 grid place-items-center">
+                                    <span className="grid h-7 w-7 place-items-center rounded-full bg-black/55 text-white">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                                    </span>
+                                </span>
+                            </>
+                        ) : (
+                            <img src={img} alt="" style={tint} className="h-full w-full object-contain p-1.5" />
+                        )}
                     </button>
                 ))}
             </div>
@@ -767,9 +816,12 @@ export default function ProductPage() {
     // stay with the default/first colour, which they match.
     const colourImages = colors ? colors.map((c) => c.image) : [];
     const sharedGallery = details.gallery.filter((g) => !colourImages.includes(g));
+    // The field-test video sits right after the main photo and shows for BOTH
+    // colourways (it features both), so it stays in the gallery on colour change.
+    const vid = details.video ? [details.video] : [];
     const galleryImages = colors
-        ? (colorIdx === 0 ? [colors[colorIdx].image, ...sharedGallery] : [colors[colorIdx].image])
-        : details.gallery;
+        ? (colorIdx === 0 ? [colors[colorIdx].image, ...vid, ...sharedGallery] : [colors[colorIdx].image, ...vid])
+        : [...details.gallery, ...vid];
     const summary = getReviewSummary(link);
     const reviews = getReviews(link);
 

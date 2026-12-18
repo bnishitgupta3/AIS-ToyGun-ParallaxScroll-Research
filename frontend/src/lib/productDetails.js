@@ -13,6 +13,8 @@ export const PRODUCT_DETAILS = {
         // Gallery = the two studio photos + the transparent cutout (a clean
         // floating hero shot on the light gallery panel).
         gallery: ["mp5k.jpg", "mp5k-blue.jpg", "cutout/mp5k.webp"],
+        // Field-test clip (both colourways), shown in the gallery for black + blue.
+        video: "mp5k-field.mp4",
         overview:
             "The MP5K is a fully electric, trigger-only water blaster built for Holi mornings and every sunlit day. No pumping, no priming. Load the 300ml drum, pull the trigger, and let loose a full-auto stream that soaks targets up to 10 metres away.",
         highlights: [
@@ -31,6 +33,8 @@ export const PRODUCT_DETAILS = {
     },
     "/product/m416": {
         gallery: ["m416.jpg", "m416-blue.jpg", "cutout/m416.webp"],
+        // Field-test clip (both colourways), shown in the gallery for black + blue.
+        video: "m416-field.mp4",
         overview:
             "The M416 is a rapid-fire electric water blaster made for backyard battles and Holi mornings. Drum-fed, trigger-only and fully electric, it keeps the stream coming so you can keep the whole crew drenched all summer long.",
         highlights: [
