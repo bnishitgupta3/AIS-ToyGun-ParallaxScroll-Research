@@ -134,7 +134,7 @@ export default function BuyNowSheet({ open, product, onClose }) {
     // Hydro Blue) plus the coming-soon gun, minus whatever's already in the cart,
     // capped so the drawer stays tidy. Each row carries a photo + price.
     const crossSell = Object.entries(PRODUCT_LOOKUP)
-        .filter(([key, v]) => !v.bundle && !(items[key] > 0))
+        .filter(([key, v]) => !v.bundle && !v.pack && !(items[key] > 0))
         .map(([key, v]) => ({ key, ...v }))
         .slice(0, 3);
     // Lock body scroll while open; close on ESC. Adding "sheet-open" to body
@@ -301,6 +301,19 @@ export default function BuyNowSheet({ open, product, onClose }) {
                                                         </span>
                                                     ))}
                                                 </div>
+                                            </>
+                                        ) : line.pack ? (
+                                            <>
+                                                {/* Predefined pack: no PDP to link to, so the name is
+                                                    plain text and `sub` lists what's inside. */}
+                                                <div className="truncate font-instrument text-[17px] leading-tight text-[#1a1a1a]">
+                                                    {line.name}
+                                                </div>
+                                                {line.sub && (
+                                                    <div className="font-inter text-[10px] font-medium uppercase tracking-[0.2em] text-[#1a1a1a]/45">
+                                                        {line.sub}
+                                                    </div>
+                                                )}
                                             </>
                                         ) : (
                                             <>

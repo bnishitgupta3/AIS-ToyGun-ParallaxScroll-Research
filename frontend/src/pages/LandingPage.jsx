@@ -6,6 +6,7 @@ import LandingNav     from "@/components/landing/LandingNav";
 import HeroCarousel   from "@/components/landing/HeroCarousel";
 import ArsenalGrid    from "@/components/landing/ArsenalGrid";
 import BuildYourSquad from "@/components/landing/BuildYourSquad";
+import PredefinedPacks from "@/components/landing/PredefinedPacks";
 import MissionSection from "@/components/landing/MissionSection";
 // Hidden until real UGC videos are ready.
 // import FieldTestSection from "@/components/landing/FieldTestSection";
@@ -47,7 +48,10 @@ export default function LandingPage() {
                 {/* 1 — HERO (shoppable product carousel) */}
                 <HeroCarousel heroRef={heroRef} />
 
-                {/* 2 — BUILD YOUR SQUAD (bundle builder promoted FIRST on the homepage) */}
+                {/* 1b — READY-MADE PACKS (predefined bundle SKUs, above the custom builder) */}
+                <PredefinedPacks />
+
+                {/* 2 — BUILD YOUR SQUAD (custom bundle builder) */}
                 <BuildYourSquad />
 
                 {/* 2b — ARSENAL (shoppable photo grid) */}

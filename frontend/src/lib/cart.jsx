@@ -156,7 +156,7 @@ export function CartProvider({ children }) {
         () =>
             Object.entries(items).reduce((s, [key, q]) => {
                 const info = PRODUCT_LOOKUP[key];
-                if (!info) return s;
+                if (!info || info.pack) return s; // packs are fixed-price, handled separately
                 if (info.bundle && Array.isArray(info.contents)) {
                     return s + q * info.contents.reduce((cs, c) => cs + c.qty * (PRODUCT_LOOKUP[c.link]?.price || 0), 0);
                 }
@@ -164,16 +164,35 @@ export function CartProvider({ children }) {
             }, 0),
         [items],
     );
-    // Squad tier is chosen from the TOTAL blaster quantity (the "buy more, save
-    // more" offer) and, like the live Shopify code, discounts the whole cart.
-    const squadTier = useMemo(() => activeSquadTier(blasters), [blasters]);
+    // Predefined packs carry their own SKU with the discount already baked into
+    // `price`, so they're NEVER squad-discounted again (the SQUAD codes are
+    // product-scoped to MP5K/M416 only — this keeps the drawer total = Shopflo total).
+    const packTotal = useMemo(
+        () =>
+            Object.entries(items).reduce((s, [key, q]) => {
+                const info = PRODUCT_LOOKUP[key];
+                return info && info.pack ? s + q * (info.price || 0) : s;
+            }, 0),
+        [items],
+    );
+    // Squad tier is chosen from the squad-ELIGIBLE blaster count (packs excluded)
+    // and, like the live Shopify code, discounts only those items.
+    const squadBlasters = useMemo(
+        () =>
+            Object.entries(items).reduce((s, [key, q]) => {
+                const info = PRODUCT_LOOKUP[key];
+                return info && info.pack ? s : s + q * (info?.units || 1);
+            }, 0),
+        [items],
+    );
+    const squadTier = useMemo(() => activeSquadTier(squadBlasters), [squadBlasters]);
     const squadCode = squadTier ? squadTier.code : null;
     const squadDiscount = useMemo(
         () => (squadTier ? Math.round(grossSubtotal * (squadTier.pct / 100)) : 0),
         [squadTier, grossSubtotal],
     );
     // What the shopper pays (pre-shipping) — matches the Shopflo checkout total.
-    const subtotal = grossSubtotal - squadDiscount;
+    const subtotal = grossSubtotal - squadDiscount + packTotal;
 
     // ── Squad Pack upsell signals ───────────────────────────────────────────
     // Individual = non-bundle line items. Once the order starts to look like
@@ -184,7 +203,7 @@ export function CartProvider({ children }) {
         let skus = 0, units = 0, bundle = false;
         for (const [key, q] of Object.entries(items)) {
             if (q <= 0) continue;
-            if (PRODUCT_LOOKUP[key]?.bundle) bundle = true;
+            if (PRODUCT_LOOKUP[key]?.bundle || PRODUCT_LOOKUP[key]?.pack) bundle = true;
             else { skus += 1; units += q; }
         }
         return [skus, units, bundle];
@@ -267,6 +286,32 @@ export const PRODUCT_LOOKUP = {
         contents: [{ link: "/product/mp5k", qty: 2, name: "MP5K" }, { link: "/product/m416", qty: 2, name: "M416" }] },
     "/bundle/party": { name: "Party Pack", sub: "Bundle", accent: "#F8290A", price: 6547, bundle: true, units: 6,
         contents: [{ link: "/product/mp5k", qty: 3, name: "MP5K" }, { link: "/product/m416", qty: 3, name: "M416" }] },
+
+    /* ── Predefined PACKS — their OWN Shopify SKUs (Option B, 2026-12-18) ──
+       Each is ONE fixed-price line (the discount is baked into `price`), NOT a
+       dynamic bundle. `pack: true` (not `bundle`) keeps them out of the squad-
+       discount math below, so they're never discounted twice — and the SQUAD
+       codes are product-scoped to MP5K/M416 only, so Shopflo never touches them.
+       `packContents` is display-only (no component links). Checkout maps the key
+       to its bundle variant in checkout-core (see shopflo.js strip: /pack/x -> pack-x). */
+    "/pack/duo": {
+        name: "Duo Pack", sub: "MP5K Black + M416 Blue", accent: "#F8290A",
+        price: 2338, mrp: 3998, listPrice: 2598, pct: 10, pack: true, units: 2, image: "mp5k.jpg",
+        packContents: [
+            { name: "MP5K", colour: "Black", image: "mp5k.jpg" },
+            { name: "M416", colour: "Hydro Blue", image: "m416-blue.jpg" },
+        ],
+    },
+    "/pack/squad4": {
+        name: "Squad 4-Pack", sub: "Both blasters, both colours", accent: "#F8290A",
+        price: 4417, mrp: 7996, listPrice: 5196, pct: 15, pack: true, units: 4, image: "mp5k.jpg",
+        packContents: [
+            { name: "MP5K", colour: "Black", image: "mp5k.jpg" },
+            { name: "MP5K", colour: "Hydro Blue", image: "mp5k-blue.jpg" },
+            { name: "M416", colour: "Black", image: "m416.jpg" },
+            { name: "M416", colour: "Hydro Blue", image: "m416-blue.jpg" },
+        ],
+    },
 };
 
 /* Ordered product catalogue (derived from the lookup above) for the cart
@@ -275,7 +320,7 @@ export const PRODUCT_LOOKUP = {
    stays independent of the Arsenal component. On the Shopify swap this becomes a
    product-recommendations query. */
 export const CATALOG = Object.entries(PRODUCT_LOOKUP)
-    .filter(([k, v]) => !v.bundle && !k.includes("#"))
+    .filter(([k, v]) => !v.bundle && !v.pack && !k.includes("#"))
     .map(([key, v]) => ({ key, ...v }));
 
 /* Biggest rupee saving of any bundle vs buying its contents individually —

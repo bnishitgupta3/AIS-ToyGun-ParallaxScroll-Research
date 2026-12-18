@@ -95,17 +95,29 @@ function getFallbackSessionId() {
 // "/product/mp5k" -> "mp5k"; "/product/mp5k#blue" -> "mp5k-blue" (the
 // Worker/checkout-core keys are bare, and colour variants use a "-<colour>" suffix).
 const strip = (key) =>
-    String(key).replace(/^\/product\//, "").replace(/^\//, "").replace(/#(.+)$/, "-$1");
+    String(key)
+        .replace(/^\/pack\//, "pack-")        // predefined pack -> checkout key "pack-<id>"
+        .replace(/^\/product\//, "")
+        .replace(/^\//, "")
+        .replace(/#(.+)$/, "-$1");
 
 /* Site cart ({ "/product/mp5k": qty, "/bundle/custom-X": qty }) -> the trusted
    lines the Worker expects ([{product,qty} | {bundle:[{product,qty}]}]). Only
    STRUCTURE is sent; the Worker owns prices + the discount. */
 function toTrustedCart(items) {
-    // Collapse the cart to total units per product (expanding any bundle contents).
+    // Squad-eligible units (loose blasters + dynamic Build-Your-Squad bundles) are
+    // collapsed into ONE bundle so the SQUAD code can apply. Predefined PACKS are
+    // kept OUT and sent as their own single-SKU lines — their discount is already
+    // baked into the pack price, so no code is applied to them.
     const units = {};
+    const packLines = [];
     for (const [key, qty] of Object.entries(items || {})) {
         if (qty <= 0) continue;
         const info = PRODUCT_LOOKUP[key];
+        if (info && info.pack) {
+            packLines.push({ product: strip(key), qty });
+            continue;
+        }
         if (info && info.bundle && Array.isArray(info.contents)) {
             for (const c of info.contents) {
                 const p = strip(c.link);
@@ -117,15 +129,19 @@ function toTrustedCart(items) {
         }
     }
     const entries = Object.entries(units).filter(([, q]) => q > 0);
-    if (!entries.length) throw new Error("Your cart has no items ready for checkout yet.");
-    // 2+ blasters qualify for a squad tier — send them as ONE bundle so the Worker
-    // prices the whole order with the matching SQUAD code. A lone blaster goes
-    // through as a plain line (no discount).
+    const lines = [];
+    // 2+ loose blasters qualify for a squad tier — send them as ONE bundle so the
+    // Worker prices the whole group with the matching SQUAD code. A lone blaster
+    // goes through as a plain line (no discount).
     const totalUnits = entries.reduce((s, [, q]) => s + q, 0);
     if (totalUnits >= 2) {
-        return [{ bundle: entries.map(([product, qty]) => ({ product, qty })) }];
+        lines.push({ bundle: entries.map(([product, qty]) => ({ product, qty })) });
+    } else {
+        for (const [product, qty] of entries) lines.push({ product, qty });
     }
-    return entries.map(([product, qty]) => ({ product, qty }));
+    lines.push(...packLines);
+    if (!lines.length) throw new Error("Your cart has no items ready for checkout yet.");
+    return lines;
 }
 
 /* Start a Shopflo checkout for the site cart `items`.

@@ -59,6 +59,33 @@ export const PRODUCTS = {
         image: "https://cdn.shopify.com/s/files/1/1096/6302/7486/files/m416-blue_6900d9f2-4b8f-4289-b73a-c0699e226ed7.jpg?v=1797168013",
     },
     // crimson is coming-soon / not buyable yet — intentionally omitted.
+
+    // ── Predefined bundle PACKS (own Shopify SKUs; 2026-12-18) ──
+    // Each pack is a real Shopify bundle product with the discount BAKED INTO the
+    // price (no discount code), so it checks out as ONE line item on its own SKU.
+    // Eshopbox maps that SKU to its component kit for fulfillment. These are sent
+    // as a plain { product: "pack-xxx", qty } line (NOT a dynamic bundle), so no
+    // SQUAD code is applied.
+    "pack-duo": {
+        variantId: "61550533017886",
+        variantGid: "gid://shopify/ProductVariant/61550533017886",
+        productId: "16193088913694",
+        price: 2338, // 1x MP5K + 1x M416, 10% off the ₹2,598 sale sum
+        title: "Duo Pack - MP5K Black + M416 Blue",
+        variantName: "Default Title",
+        sku: "UYP-PACK-DUO",
+        image: "https://cdn.shopify.com/s/files/1/1096/6302/7486/files/mp5k_02a3a691-5966-4e6e-ab7e-52cd177bd97f.jpg?v=1797228283",
+    },
+    "pack-squad4": {
+        variantId: "61550533706014",
+        variantGid: "gid://shopify/ProductVariant/61550533706014",
+        productId: "16193089437982",
+        price: 4417, // 4 blasters (both colourways), 15% off the ₹5,196 sale sum
+        title: "Squad 4-Pack - MP5K + M416 (Black + Blue)",
+        variantName: "Default Title",
+        sku: "UYP-PACK-SQUAD4",
+        image: "https://cdn.shopify.com/s/files/1/1096/6302/7486/files/mp5k_02a3a691-5966-4e6e-ab7e-52cd177bd97f.jpg?v=1797228283",
+    },
 };
 
 // Dynamic "Build Your Squad" tiers: total blaster units -> EXTRA % off. Mirror
