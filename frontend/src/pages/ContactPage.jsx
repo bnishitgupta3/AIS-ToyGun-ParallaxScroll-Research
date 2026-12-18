@@ -8,10 +8,12 @@ import { postToFormspree, isEmail } from "@/lib/notify";
 /* framer-motion removed (motion.* crashed on some real mobile browsers with
    "o is not a function"); entrance uses the CSS `.reveal-up` class instead. */
 
-/* Minimal, D2C-style channels. Email is live; WhatsApp + Instagram light up
-   (set `soon: false` + add `href`/`value`) once those accounts are set up. To
-   add a phone line, drop in { icon: PhoneCall, title: "Call us",
-   value: "+91 …", href: "tel:+91…" }. */
+/* Minimal, D2C-style channels, all live. Email is a mailto (opens the visitor's
+   default mail app). WhatsApp uses a wa.me deep link — the NUMBER lives only in
+   the href, never rendered as text, so the tile shows a CTA, not the number.
+   Instagram points at @upyourplay_official. `external` opens http links in a new
+   tab; mailto stays same-tab so the mail app takes over. To add a phone line,
+   drop in { icon: PhoneCall, title: "Call us", value: "+91 …", href: "tel:+91…" }. */
 const CHANNELS = [
     {
         icon: Mail,
@@ -24,13 +26,19 @@ const CHANNELS = [
         icon: MessageCircle,
         title: "WhatsApp us",
         blurb: "Got a question or need a part? Message us.",
-        soon: true,
+        // wa.me needs the full international number (India 91 + 10 digits), digits
+        // only. Kept out of `value` on purpose so the number is never shown.
+        value: "Chat with us",
+        href: "https://wa.me/918019995480",
+        external: true,
     },
     {
         icon: Instagram,
         title: "DM us",
         blurb: "Ask for updates, or show off your moves.",
-        soon: true,
+        value: "@upyourplay_official",
+        href: "https://instagram.com/upyourplay_official",
+        external: true,
     },
 ];
 
@@ -98,7 +106,7 @@ export default function ContactPage() {
                 <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
                     {/* Channel cards */}
                     <div className="reveal-up grid grid-cols-1 gap-4 sm:grid-cols-2">
-                        {CHANNELS.map(({ icon: Icon, title, blurb, value, href, soon }) => {
+                        {CHANNELS.map(({ icon: Icon, title, blurb, value, href, soon, external }) => {
                             const body = (
                                 <>
                                     <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#F8290A]/10 text-[#F8290A] transition-colors group-hover:bg-[#F8290A] group-hover:text-white">
@@ -126,6 +134,7 @@ export default function ContactPage() {
                                 <a
                                     key={title}
                                     href={href}
+                                    {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                                     className="group flex flex-col rounded-2xl border border-black/10 bg-white/55 p-5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F8290A]/50 hover:bg-white/80 hover:shadow-[0_12px_30px_-12px_rgba(249,115,22,0.35)]"
                                 >
                                     {body}

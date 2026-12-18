@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { useCart, PRODUCT_LOOKUP, colourKey } from "@/lib/cart";
 import { PRODUCTS } from "@/components/landing/ArsenalSection";
 import { asset } from "@/lib/asset";
@@ -48,9 +49,16 @@ function ProductCard({ p, qtys, setOne }) {
     const tint = activeColor && activeColor.tint ? { filter: activeColor.tint } : undefined;
     return (
         <div
-            className="brutal-accent group flex flex-col overflow-hidden rounded-3xl bg-[#18181b]"
+            className="brutal-accent group relative flex flex-col overflow-hidden rounded-3xl bg-[#18181b]"
             style={{ "--accent": accent }}
         >
+            {/* Whole-tile link to the product page — a stretched overlay. The
+                colour swatches and the add/stepper sit above it (relative z-[2])
+                so they keep their own clicks; the photo, name and price navigate. */}
+            {!comingSoon && (
+                <Link to={p.link} aria-label={`View ${p.name}`} className="absolute inset-0 z-[1]" />
+            )}
+
             {/* Photo — edge-to-edge on its light studio bg, matching the Arsenal cards. */}
             <div className="relative aspect-[5/3] overflow-hidden bg-[#f1f0ed]">
                 {comingSoon ? (
@@ -84,7 +92,7 @@ function ProductCard({ p, qtys, setOne }) {
                     </div>
                 )}
                 {colors && (
-                    <div className="mt-2 flex items-center gap-2">
+                    <div className="relative z-[2] mt-2 flex items-center gap-2">
                         {colors.map((c, i) => (
                             <button
                                 key={c.id}
@@ -106,8 +114,8 @@ function ProductCard({ p, qtys, setOne }) {
                 )}
             </div>
 
-            {/* Action. */}
-            <div className="mt-3 border-t border-white/10 px-3 pb-3 pt-3">
+            {/* Action. relative z-[2] keeps the buttons above the whole-tile link. */}
+            <div className="relative z-[2] mt-3 border-t border-white/10 px-3 pb-3 pt-3">
                 {comingSoon ? (
                     <div className="flex h-10 w-full items-center justify-center rounded-full border-2 border-white/15 font-inter text-[11px] font-bold uppercase tracking-[0.14em] text-white/40">
                         Coming soon
