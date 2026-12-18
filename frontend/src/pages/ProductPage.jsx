@@ -636,6 +636,94 @@ function CrossSell({ current }) {
     );
 }
 
+/* Reviews grid that collapses to the first couple of reviews and reveals the
+   rest on "Show more". The fade is a mask on the clipped container (so it blends
+   over whatever is behind, no colour to match); the open height is MEASURED so
+   the max-height transition lands exactly on the content and stays smooth. */
+function ReviewList({ reviews, accent }) {
+    const collapsible = reviews.length > 3;
+    const [expanded, setExpanded] = useState(false);
+    const innerRef = useRef(null);
+    const [fullH, setFullH] = useState(0);
+
+    // Measure the full grid height (it is always fully rendered, just clipped by
+    // the wrapper), re-measuring on resize so the expanded height stays correct.
+    useEffect(() => {
+        const measure = () => {
+            if (innerRef.current) setFullH(innerRef.current.scrollHeight);
+        };
+        measure();
+        window.addEventListener("resize", measure);
+        return () => {
+            window.removeEventListener("resize", measure);
+        };
+    }, [reviews]);
+
+    const open = expanded || !collapsible;
+    const COLLAPSED = 300; // px — about the first two reviews; the next fades out
+    const fade = "linear-gradient(to bottom, #000 55%, transparent 100%)";
+
+    return (
+        <div className="mt-5">
+            <div
+                className="overflow-hidden"
+                style={{
+                    maxHeight: open ? (fullH ? fullH + 4 : "none") : COLLAPSED,
+                    transition: "max-height 520ms cubic-bezier(0.4, 0, 0.2, 1)",
+                    maskImage: open ? "none" : fade,
+                    WebkitMaskImage: open ? "none" : fade,
+                }}
+            >
+                <div ref={innerRef} className="grid gap-4 sm:grid-cols-2">
+                    {reviews.map((r, i) => (
+                        <div key={i} className="rounded-2xl border border-black/10 bg-white p-5">
+                            <div className="flex items-center justify-between gap-3">
+                                <Stars accent={accent} filled={Math.round(r.rating)} />
+                                {r.verified && (
+                                    <span className="font-inter text-[10px] font-semibold uppercase tracking-[0.16em] text-[#1a1a1a]/40">Verified</span>
+                                )}
+                            </div>
+                            {r.title && <h3 className="font-instrument mt-3 text-[18px] leading-tight text-[#1a1a1a]">{r.title}</h3>}
+                            <p className="mt-1.5 font-inter text-[14px] leading-relaxed text-[#1a1a1a]/70">{r.body}</p>
+                            <p className="mt-3 font-inter text-[12px] text-[#1a1a1a]/45">
+                                {r.name}{r.location ? `, ${r.location}` : ""}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+            {collapsible && (
+                <div className="mt-5 flex justify-center">
+                    <button
+                        type="button"
+                        aria-expanded={expanded}
+                        onClick={() => {
+                            // re-measure right before toggling so the open height is current
+                            if (innerRef.current) setFullH(innerRef.current.scrollHeight);
+                            setExpanded((v) => !v);
+                        }}
+                        className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-5 py-2.5 font-inter text-[12px] font-bold uppercase tracking-[0.14em] text-[#1a1a1a] transition hover:border-black/35"
+                    >
+                        {expanded ? "Show less" : `Show all ${reviews.length} reviews`}
+                        <svg
+                            width="15"
+                            height="15"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.6"
+                            className={`transition-transform duration-300 ${expanded ? "rotate-180" : ""}`}
+                        >
+                            <path d="M6 9l6 6 6-6" />
+                        </svg>
+                    </button>
+                </div>
+            )}
+        </div>
+    );
+}
+
 export default function ProductPage() {
     const { slug } = useParams();
     const link = "/product/" + slug;
@@ -761,23 +849,7 @@ export default function ProductPage() {
                                     </p>
                                 </div>
                             </div>
-                            <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                                {reviews.map((r, i) => (
-                                    <div key={i} className="rounded-2xl border border-black/10 bg-white p-5">
-                                        <div className="flex items-center justify-between gap-3">
-                                            <Stars accent={accent} filled={Math.round(r.rating)} />
-                                            {r.verified && (
-                                                <span className="font-inter text-[10px] font-semibold uppercase tracking-[0.16em] text-[#1a1a1a]/40">Verified</span>
-                                            )}
-                                        </div>
-                                        {r.title && <h3 className="font-instrument mt-3 text-[18px] leading-tight text-[#1a1a1a]">{r.title}</h3>}
-                                        <p className="mt-1.5 font-inter text-[14px] leading-relaxed text-[#1a1a1a]/70">{r.body}</p>
-                                        <p className="mt-3 font-inter text-[12px] text-[#1a1a1a]/45">
-                                            {r.name}{r.location ? `, ${r.location}` : ""}
-                                        </p>
-                                    </div>
-                                ))}
-                            </div>
+                            <ReviewList reviews={reviews} accent={accent} />
                         </>
                     ) : (
                         <div className="mt-5 flex flex-col items-start gap-5 rounded-3xl border border-black/10 bg-white p-7 sm:flex-row sm:items-center sm:justify-between">
