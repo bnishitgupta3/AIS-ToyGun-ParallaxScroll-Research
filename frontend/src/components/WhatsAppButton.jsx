@@ -8,12 +8,13 @@ import { createPortal } from "react-dom";
    straight in the Interakt inbox for the team to answer. No Interakt snippet
    is needed for this; the button is just a deep link to the managed number.
 
-   Driven by REACT_APP_WHATSAPP_NUMBER = country code + number, digits only
-   (e.g. "919876543210"; no "+", no spaces). While it is unset the button
-   renders nothing, so a half-wired button never ships to customers. Set the
-   env var once the Interakt number is live and the button turns on everywhere. */
+   Number resolves from REACT_APP_WHATSAPP_NUMBER (country code + number, digits
+   only, e.g. "919876543210"; no "+", no spaces) and DEFAULTS to the support
+   number below, so the button is live on every page today. Set the env var to
+   override it later (e.g. the Interakt-managed number) and it swaps everywhere. */
 
-const NUMBER = String(process.env.REACT_APP_WHATSAPP_NUMBER || "").replace(/\D/g, "");
+// 91 = India country code + the support WhatsApp number.
+const NUMBER = String(process.env.REACT_APP_WHATSAPP_NUMBER || "918019995480").replace(/\D/g, "");
 const PREFILL = "Hi Up Your Play! I have a question.";
 
 export default function WhatsAppButton() {
