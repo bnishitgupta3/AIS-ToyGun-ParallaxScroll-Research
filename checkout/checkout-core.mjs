@@ -154,7 +154,9 @@ export function buildCart(cart) {
         } else if (Array.isArray(line.bundle)) {
             // Expand the dynamic bundle into real variants, then recompute its
             // tier discount from the trusted table — mirrors BuildYourSquad's
-            // finalTotal = round(subtotal * (1 - pct/100)).
+            // finalTotal = round(subtotal * (1 - pct/100)). Shopflo uses the real
+            // Shopify variant price, so the discount MUST be applied as a Shopify
+            // code (sending a lower price is ignored); the code is sent below.
             let units = 0;
             let subtotal = 0;
             for (const c of line.bundle) {

@@ -47,39 +47,48 @@ function PackCard({ pack, onAdd }) {
     const save = pack.mrp - pack.price;
     return (
         <div
-            className="brutal-accent group relative flex flex-col overflow-hidden rounded-3xl bg-white"
-            style={{ "--accent": RED }}
+            className={`relative flex flex-col overflow-hidden rounded-3xl bg-white transition ${
+                pack.best
+                    ? "ring-2 ring-[#F8290A] shadow-[0_28px_70px_-30px_rgba(248,41,10,0.5)] md:-translate-y-1.5"
+                    : "border border-black/10"
+            }`}
         >
+            {/* Recommended ribbon — subscription-style, nudges shoppers to the pack. */}
             {pack.best && (
-                <span className="absolute left-4 top-4 z-10 rounded-full bg-[#1a1a1a] px-3 py-1 font-inter text-[10px] font-bold uppercase tracking-[0.18em] text-white">
-                    Best value
-                </span>
+                <div className="flex items-center justify-center gap-1.5 bg-[#F8290A] py-2 font-inter text-[11px] font-bold uppercase tracking-[0.2em] text-white">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
+                    </svg>
+                    Recommended · Best value
+                </div>
             )}
 
-            {/* Big discount badge — the headline benefit. */}
-            <div className="absolute right-4 top-4 z-10 flex flex-col items-center rounded-2xl bg-[#F8290A] px-3 py-1.5 text-white shadow-[0_8px_20px_-8px_rgba(248,41,10,0.6)]">
-                <span className="font-instrument text-[26px] leading-none">{pack.pct}%</span>
-                <span className="font-inter text-[9px] font-bold uppercase tracking-[0.2em]">off</span>
-            </div>
+            {/* Discount badge + the exact colourways inside the pack. */}
+            <div className="relative bg-[#f1f0ed] px-6 pb-4 pt-6">
+                {/* Big discount badge — the headline benefit. */}
+                <div className="absolute right-4 top-4 z-10 flex flex-col items-center rounded-2xl bg-[#F8290A] px-3 py-1.5 text-white shadow-[0_8px_20px_-8px_rgba(248,41,10,0.6)]">
+                    <span className="font-instrument text-[26px] leading-none">{pack.pct}%</span>
+                    <span className="font-inter text-[9px] font-bold uppercase tracking-[0.2em]">off</span>
+                </div>
 
-            {/* Included blasters — a tidy strip of the exact colourways in the pack. */}
-            <div className="flex items-end gap-2 bg-[#f1f0ed] px-6 pb-4 pt-12">
-                {pack.items.map((it, i) => (
-                    <div key={i} className="flex flex-1 flex-col items-center">
-                        <img
-                            src={asset("/assets/products/" + it.image)}
-                            alt={`${it.name} ${it.colour}`}
-                            loading="lazy"
-                            decoding="async"
-                            className="h-16 w-full rounded-xl object-contain"
-                        />
-                        <span className="mt-1 text-center font-inter text-[9px] font-semibold uppercase tracking-[0.1em] text-[#1a1a1a]/55">
-                            {it.name}
-                            <br />
-                            {it.colour}
-                        </span>
-                    </div>
-                ))}
+                <div className="flex items-end gap-2 pt-7">
+                    {pack.items.map((it, i) => (
+                        <div key={i} className="flex flex-1 flex-col items-center">
+                            <img
+                                src={asset("/assets/products/" + it.image)}
+                                alt={`${it.name} ${it.colour}`}
+                                loading="lazy"
+                                decoding="async"
+                                className="h-16 w-full rounded-xl object-contain"
+                            />
+                            <span className="mt-1 text-center font-inter text-[9px] font-semibold uppercase tracking-[0.1em] text-[#1a1a1a]/55">
+                                {it.name}
+                                <br />
+                                {it.colour}
+                            </span>
+                        </div>
+                    ))}
+                </div>
             </div>
 
             <div className="h-[3px] w-full" style={{ background: RED }} />
