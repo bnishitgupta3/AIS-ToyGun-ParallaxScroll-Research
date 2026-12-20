@@ -6,7 +6,8 @@ import LandingNav     from "@/components/landing/LandingNav";
 import HeroCarousel   from "@/components/landing/HeroCarousel";
 import ArsenalGrid    from "@/components/landing/ArsenalGrid";
 import BuildYourSquad from "@/components/landing/BuildYourSquad";
-import PredefinedPacks from "@/components/landing/PredefinedPacks";
+// HIDDEN 2026-12-20 (re-enable when the Eshopbox pack kit is mapped):
+// import PredefinedPacks from "@/components/landing/PredefinedPacks";
 import MissionSection from "@/components/landing/MissionSection";
 // Hidden until real UGC videos are ready.
 // import FieldTestSection from "@/components/landing/FieldTestSection";
@@ -48,8 +49,9 @@ export default function LandingPage() {
                 {/* 1 — HERO (shoppable product carousel) */}
                 <HeroCarousel heroRef={heroRef} />
 
-                {/* 1b — READY-MADE PACKS (predefined bundle SKUs, above the custom builder) */}
-                <PredefinedPacks />
+                {/* 1b — READY-MADE PACKS — HIDDEN 2026-12-20 until the Eshopbox pack kit is
+                    live. Re-enable: uncomment the import above AND <PredefinedPacks /> here. */}
+                {/* <PredefinedPacks /> */}
 
                 {/* 2 — BUILD YOUR SQUAD (custom bundle builder) */}
                 <BuildYourSquad />
