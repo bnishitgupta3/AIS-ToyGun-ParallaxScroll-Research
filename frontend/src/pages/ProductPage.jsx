@@ -397,9 +397,14 @@ function ZoomModal({ images, index, setIndex, onClose, tint }) {
     const [zoom, setZoom] = useState(false);
     const [origin, setOrigin] = useState({ x: 50, y: 50 });
     const frameRef = useRef(null);
+    const videoRef = useRef(null);
     // Horizontal swipe (when not zoomed) flips to the prev/next image. `swiped`
     // stops that same gesture from also toggling zoom via the click handler.
     const swipe = useRef({ x: 0, y: 0, swiped: false });
+    // The lightbox video autoplays WITH controls; force it to start MUTED (same
+    // unreliable-`muted`-prop caveat as the inline gallery clip) so opening the
+    // lightbox never blasts audio. The visitor unmutes via the native controls.
+    useEffect(() => { const v = videoRef.current; if (v) { v.muted = true; } }, [index]);
 
     useEffect(() => {
         const onKey = (e) => {
@@ -463,6 +468,7 @@ function ZoomModal({ images, index, setIndex, onClose, tint }) {
                     {isVideo(images[index]) ? (
                         <video
                             key={images[index]}
+                            ref={videoRef}
                             src={images[index]}
                             autoPlay
                             muted
@@ -526,6 +532,37 @@ function Gallery({ product, images, tint }) {
     const multi = srcs.length > 1;
     const go = (dir) => setActive((i) => (i + dir + srcs.length) % srcs.length);
 
+    // Field-test video sound. Autoplay must start MUTED (every browser blocks
+    // autoplaying audio), so the clip plays silently and a speaker button lets
+    // the visitor turn sound on with a real tap. Reset to muted whenever the
+    // shown media changes (colour switch or a new slide), and mute the inline
+    // clip when the zoom lightbox opens so two videos never play at once.
+    const videoRef = useRef(null);
+    const [soundOn, setSoundOn] = useState(false);
+    const activeSrc = srcs[active];
+    const activeIsVideo = isVideo(activeSrc);
+    // Reset to muted whenever the shown media changes (colour switch / new slide).
+    useEffect(() => { setSoundOn(false); }, [activeSrc]);
+    // Mute the inline clip when the zoom lightbox opens, so two videos never
+    // play at once.
+    useEffect(() => { if (zoomOpen) { setSoundOn(false); } }, [zoomOpen]);
+    // Pin the DOM `muted` PROPERTY imperatively — this is the single source of
+    // truth. React does not reliably apply a JSX `muted` attribute, and react-snap
+    // prerenders the <video> with no `muted` attribute at all, so a plain
+    // `muted` prop can let autoplay leak sound now that these clips carry audio.
+    // Keep it muted unless the visitor explicitly tapped the sound button.
+    useEffect(() => {
+        const v = videoRef.current;
+        if (v) {
+            v.muted = !soundOn;
+            if (soundOn) { v.play().catch(() => {}); }
+        }
+    }, [soundOn, activeSrc]);
+    const toggleSound = (e) => {
+        e.stopPropagation();
+        setSoundOn((s) => !s);
+    };
+
     // Drag/swipe via pointer events so it works on desktop (mouse) AND mobile
     // (touch). `swiped` stops a drag from also opening the zoom lightbox.
     const drag = useRef({ x: 0, y: 0, active: false, swiped: false });
@@ -569,6 +606,7 @@ function Gallery({ product, images, tint }) {
                 {isVideo(srcs[active]) ? (
                     <video
                         key={srcs[active]}
+                        ref={videoRef}
                         src={srcs[active]}
                         autoPlay
                         muted
@@ -612,6 +650,20 @@ function Gallery({ product, images, tint }) {
                 <span className="pointer-events-none absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-white/80 text-[#1a1a1a] shadow-sm transition group-hover:bg-white">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3M11 8v6M8 11h6" /></svg>
                 </span>
+                {activeIsVideo && (
+                    <button
+                        type="button"
+                        aria-label={soundOn ? "Mute video" : "Tap for sound"}
+                        onClick={toggleSound}
+                        className="absolute right-3 top-3 z-[2] grid h-9 w-9 place-items-center rounded-full bg-black/55 text-white backdrop-blur-sm transition hover:bg-black/70"
+                    >
+                        {soundOn ? (
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M18.5 5.5a9 9 0 0 1 0 13" /></svg>
+                        ) : (
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" /><path d="M22 9l-6 6" /><path d="M16 9l6 6" /></svg>
+                        )}
+                    </button>
+                )}
             </div>
             <div className="mt-3 flex gap-3">
                 {srcs.map((img, i) => (
