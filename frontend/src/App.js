@@ -21,6 +21,7 @@ import TermsPage              from "@/pages/TermsPage";
 import ReturnsShippingPage    from "@/pages/ReturnsShippingPage";
 import FAQPage                from "@/pages/FAQPage";
 import ContactPage           from "@/pages/ContactPage";
+import GelBlasterPage        from "@/pages/GelBlasterPage";
 import CareersPage           from "@/pages/CareersPage";
 import TrackOrderPage        from "@/pages/TrackOrderPage";
 import ThankYouPage          from "@/pages/ThankYouPage";
@@ -220,6 +221,9 @@ function App() {
                 <Route path="/returns"        element={<ReturnsShippingPage />} />
                 <Route path="/faq"            element={<FAQPage />} />
                 <Route path="/contact"        element={<ContactPage />} />
+
+                {/* Gel blaster pre-launch interest form (Formspree, source=gel-blaster-interest) */}
+                <Route path="/gel-blaster"    element={<GelBlasterPage />} />
                 <Route path="/careers"        element={<CareersPage />} />
                 <Route path="/track"          element={<TrackOrderPage />} />
                 <Route path="/thank-you"      element={<ThankYouPage />} />

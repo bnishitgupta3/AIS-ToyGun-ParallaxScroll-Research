@@ -575,7 +575,7 @@ function Gallery({ product, images, tint }) {
                         loop
                         playsInline
                         preload="metadata"
-                        className="pointer-events-none h-full w-full select-none bg-[#18181b] object-contain"
+                        className="pointer-events-none h-full w-full select-none bg-[#18181b] object-cover"
                     />
                 ) : (
                     <img src={srcs[active]} alt={`${product.name} view ${active + 1}`} draggable="false" style={tint} className="pointer-events-none h-full w-full select-none object-contain p-6" />
