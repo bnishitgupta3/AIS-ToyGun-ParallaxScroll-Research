@@ -5,6 +5,7 @@ import LandingNav from "@/components/landing/LandingNav";
 import LandingFooter from "@/components/landing/LandingFooter";
 import SectionDots from "@/components/landing/SectionDots";
 import NotifyMe from "@/components/showcase/NotifyMe";
+import GelBlasterInterestForm from "@/components/showcase/GelBlasterInterestForm";
 import { useCart, useCartItem, colourKey } from "@/lib/cart";
 import { PRODUCTS } from "@/components/landing/ArsenalSection";
 import { PRODUCT_DETAILS } from "@/lib/productDetails";
@@ -274,28 +275,16 @@ function BuyBox({ product, details, colors, colorIdx, onPickColor }) {
 
             {/* actions */}
             {product.comingSoon ? (
-                <div className="mt-7 max-w-md">
-                    {product.link === "/product/crimson" ? (
-                        <>
-                            {/* The Crimson gel blaster routes to the richer /gel-blaster
-                                interest form (name/email/phone/what-you-want) instead of
-                                the inline email-only waitlist. */}
-                            <Link
-                                to="/gel-blaster"
-                                className="inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-3.5 font-inter text-[13px] font-semibold uppercase tracking-[0.16em] text-white shadow-[inset_0_-4px_4px_rgba(255,255,255,0.28)] transition-all hover:brightness-110 sm:w-auto"
-                                style={{ background: accent }}
-                            >
-                                Register your interest
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
-                            </Link>
-                            <p className="mt-2.5 font-inter text-[12px] leading-relaxed text-[#1a1a1a]/55">
-                                Tell us what you want from the Crimson and get first access at launch.
-                            </p>
-                        </>
-                    ) : (
+                product.link === "/product/crimson" ? (
+                    /* Crimson gel blaster: the full interest form embedded inline on the
+                       PDP (name/email/phone/note), no redirect. Shared component with the
+                       standalone /gel-blaster page. */
+                    <GelBlasterInterestForm accent={accent} heading={null} subcopy={null} className="mt-7 max-w-lg" />
+                ) : (
+                    <div className="mt-7 max-w-md">
                         <NotifyMe productName={product.name} source={launchSource(product.name)} accent={accent} />
-                    )}
-                </div>
+                    </div>
+                )
             ) : (
                 <div className="mt-5">
                     {/* ── Buy more, save more ── pick a pack; 2+ gets the squad discount. */}
