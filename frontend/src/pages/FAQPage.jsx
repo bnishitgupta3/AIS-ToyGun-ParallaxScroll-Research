@@ -15,10 +15,11 @@ export default function FAQPage() {
 
             <Section heading="What are Up Your Play blasters built for?">
                 <p>
-                    Year-round, all-weather play. Holi mornings, farmhouse pools,
-                    rooftop ambushes, society lawns and backyard showdowns, our
-                    blasters are engineered for every season and every celebration,
-                    not just summer.
+                    Year-round, all-weather play. Garden duty, farmhouse pools,
+                    rooftop ambushes, society lawns, backyard showdowns and the
+                    odd Holi morning, our blasters are engineered for every season
+                    and every celebration, not just summer. Point one wherever
+                    water helps and reimagine the rest.
                 </p>
             </Section>
 

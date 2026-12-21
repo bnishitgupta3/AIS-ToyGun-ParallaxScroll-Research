@@ -560,9 +560,9 @@ export default function ProductShowcaseTemplate({ product: rawProduct }) {
                                     day.
                                 </h2>
                                 <p className="mt-6 max-w-md text-sm leading-relaxed text-zinc-400">
-                                    {product.specsDescription} Built for Holi
-                                    mornings, weekend pool runs, and every
-                                    bright afternoon in between, the year round.
+                                    {product.specsDescription} Built for garden
+                                    duty, weekend pool runs and every bright
+                                    afternoon in between, the year round.
                                 </p>
                             </div>
 

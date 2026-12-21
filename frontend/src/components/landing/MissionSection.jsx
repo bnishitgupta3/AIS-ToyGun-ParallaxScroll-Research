@@ -13,17 +13,19 @@ gsap.registerPlugin(ScrollTrigger);
    a solid brand yellow rather than the shimmer (the shimmer is tuned for the
    light pages and reads too dark here). */
 const WORDS = [
-    { text: "Every" },
-    { text: "Holi,", color: "#F8F31A" },
-    { text: "every" },
-    { text: "sunny", color: "#F8290A" },
-    { text: "day,", color: "#F8F31A" },
-    { text: "every" },
-    { text: "splash", color: "#F8290A" },
+    { text: "However" },
+    { text: "you", color: "#F8F31A" },
+    { text: "play," },
+    { text: "every", color: "#F8290A" },
+    { text: "splash", color: "#F8F31A" },
     { text: "deserves" },
     { text: "serious", color: "#F8290A" },
     { text: "engineering.", color: "#F8F31A" },
 ];
+
+/* Year-round use cases, shown as scannable tags. Holi is just one of many;
+   the accent tag invites people to find their own. */
+const USE_CASES = ["Water fights", "Garden duty", "Bike wash", "Cool off the dog", "Pool days", "Holi mornings"];
 
 /* Alternating brand red / yellow so the stat row reads as a vibrant set. */
 const STAT_COLORS = ["#F8F31A", "#F8290A", "#F8F31A", "#F8290A"];
@@ -99,9 +101,24 @@ export default function MissionSection({ missionRef }) {
                     ))}
                 </div>
 
-                <p className="mt-10 max-w-[48ch] text-base leading-relaxed text-zinc-400 md:text-lg">
-                    Blasters engineered to reach farther, last longer and never run
-                    dry. Built for every sunlit day, all year round.
+                <div className="mt-9 flex flex-wrap items-center gap-2.5">
+                    {USE_CASES.map((use) => (
+                        <span
+                            key={use}
+                            className="rounded-full border border-zinc-700 px-4 py-1.5 font-inter text-[13px] text-zinc-300"
+                        >
+                            {use}
+                        </span>
+                    ))}
+                    <span
+                        className="rounded-full border px-4 py-1.5 font-inter text-[13px] font-semibold"
+                        style={{ borderColor: "#F8290A", color: "#F8290A" }}
+                    >
+                        Wherever you imagine
+                    </span>
+                </div>
+                <p className="mt-6 max-w-[46ch] font-inter text-[14px] leading-relaxed text-zinc-500">
+                    Point it wherever water helps, then reimagine the rest.
                 </p>
 
                 <div className="mt-14 grid grid-cols-2 gap-8 border-t border-zinc-800 pt-12 md:grid-cols-4">

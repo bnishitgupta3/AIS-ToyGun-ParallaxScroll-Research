@@ -48,13 +48,14 @@ export default function AboutPage() {
                 </h1>
 
                 <p className="reveal-up mt-8 max-w-2xl font-inter text-[16px] leading-relaxed text-[#1a1a1a]/65 md:text-[18px]">
-                    Up Your Play was born from a love of play. Every Holi and
-                    every sunny weekend deserves a blaster that's a joy to
-                    hold and a thrill to fire. So we brought serious
-                    engineering to the fun: precision barrels, electric drives
-                    and drum-fed capacity, built for beaches, water parks,
-                    society lawns, farmhouse pools, rooftops and the backyards
-                    where the best memories get made, the year round.
+                    Up Your Play was born from a love of play. Every sunny
+                    weekend deserves a blaster that's a joy to hold and a
+                    thrill to fire. So we brought serious engineering to the
+                    fun: precision barrels, electric drives and drum-fed
+                    capacity, built for garden duty, beaches, water parks,
+                    society lawns, farmhouse pools, rooftops, the odd Holi
+                    morning and the backyards where the best memories get
+                    made, the year round.
                 </p>
 
                 {/* ── Stats ── */}
