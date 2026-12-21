@@ -143,12 +143,14 @@ const TOP_MARQUEE_ITEMS = [
 ];
 const TOP_REEL = [...TOP_MARQUEE_ITEMS, ...TOP_MARQUEE_ITEMS];
 
-/* Highlight the promo code tokens in brand yellow so they pop on the red bar. */
+/* Highlight the promo codes AND the prepaid offer phrase in brand yellow so they
+   pop on the red bar. */
 const TOP_CODES = ["UYPWELCOME10", "SQUAD10", "SQUAD13", "SQUAD16"];
-const TOP_CODE_SPLIT = /(UYPWELCOME10|SQUAD10|SQUAD13|SQUAD16)/g;
+const TOP_HILITE_PHRASES = ["extra 5% off"];
+const TOP_CODE_SPLIT = /(UYPWELCOME10|SQUAD10|SQUAD13|SQUAD16|extra 5% off)/g;
 const withCodes = (text) =>
     text.split(TOP_CODE_SPLIT).map((part, i) =>
-        TOP_CODES.includes(part) ? (
+        TOP_CODES.includes(part) || TOP_HILITE_PHRASES.includes(part) ? (
             <span key={i} className="text-[#F8F31A]">
                 {part}
             </span>
