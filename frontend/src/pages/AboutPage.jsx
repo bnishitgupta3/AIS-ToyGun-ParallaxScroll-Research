@@ -53,9 +53,8 @@ export default function AboutPage() {
                     thrill to fire. So we brought serious engineering to the
                     fun: precision barrels, electric drives and drum-fed
                     capacity, built for garden duty, beaches, water parks,
-                    society lawns, farmhouse pools, rooftops, the odd Holi
-                    morning and the backyards where the best memories get
-                    made, the year round.
+                    society lawns, farmhouse pools, rooftops and the backyards
+                    where the best memories get made, the year round.
                 </p>
 
                 {/* ── Stats ── */}

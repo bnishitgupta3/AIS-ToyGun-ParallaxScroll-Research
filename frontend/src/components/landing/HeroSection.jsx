@@ -44,9 +44,9 @@ export default function HeroSection({ heroRef }) {
                     className={`${rise} font-instrument !font-bold text-[clamp(36px,8.6vw,92px)] leading-[0.9] tracking-tight text-white drop-shadow-[0_2px_24px_rgba(0,0,0,0.55)] sm:leading-[0.88]`}
                     style={{ transitionDelay: "0ms" }}
                 >
-                    {/* Multi-tone + motion: 'Holi' sways in sunshine yellow,
+                    {/* Multi-tone + motion: the opener sways in sunshine yellow,
                         and the payoff line runs an animated colour gradient. */}
-                    <span className="sway inline-block text-[#f5b301]">Holi</span>{" "}
+                    <span className="sway inline-block text-[#f5b301]">Sunrise</span>{" "}
                     to high-noon,
                     <br />
                     <span className="text-shimmer">soak every moment.</span>
@@ -56,7 +56,7 @@ export default function HeroSection({ heroRef }) {
                     className={`${rise} mt-4 max-w-2xl font-inter text-[13.5px] leading-relaxed text-white/75 sm:mt-6 sm:text-[17px]`}
                     style={{ transitionDelay: "140ms" }}
                 >
-                    Precision water blasters built for Holi mornings, sunny
+                    Precision water blasters built for sunny mornings, lazy
                     weekends and every splash in between: beaches, water parks,
                     society lawns, farmhouse pools, rooftops and your own
                     backyard. Whenever the sun's out, play harder.

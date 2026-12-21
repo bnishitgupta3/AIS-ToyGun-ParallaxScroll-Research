@@ -20,7 +20,7 @@ const BUNDLES = [
         id: "duo",
         key: "/bundle/duo",
         name: "Duo Pack",
-        desc: "One MP5K and one M416, ready to soak. The perfect two player kit to gear up with a friend for Holi mornings and sunny standoffs.",
+        desc: "One MP5K and one M416, ready to soak. The perfect two player kit to gear up with a friend for sunny standoffs and backyard battles.",
         items: [{ link: "/product/mp5k", qty: 1 }, { link: "/product/m416", qty: 1 }],
         price: 1699,
     },
@@ -200,7 +200,7 @@ export default function SquadPacks({ packsRef }) {
                 </h2>
                 <p className="mt-4 max-w-xl font-inter text-[15px] leading-relaxed text-[#1a1a1a]/60">
                     Bundle up and save more the bigger the crew. One tap adds the
-                    whole pack to your cart. Perfect for Holi mornings and squad
+                    whole pack to your cart. Perfect for sunny standoffs and squad
                     water fights.
                 </p>
 

@@ -6,7 +6,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 /* Funky statement — warm festival palette (yellow/orange/red) plus a single
    water-blue accent, the closing word runs the animated gradient shimmer.
-   Deliberately warm-dominant so it reads as summer/Holi, not a rainbow. */
+   Deliberately warm-dominant so it reads warm and sunny, not a rainbow. */
 /* Brand red + yellow, alternating for rhythm. On this dark section the deep
    brand red (#F8290A) would disappear, so the reds here are the brighter brand
    red (#F8290A) and the yellow is the brand yellow (#F8F31A); "engineering." is
@@ -23,9 +23,9 @@ const WORDS = [
     { text: "engineering.", color: "#F8F31A" },
 ];
 
-/* Year-round use cases, shown as scannable tags. Holi is just one of many;
-   the accent tag invites people to find their own. */
-const USE_CASES = ["Water fights", "Garden duty", "Bike wash", "Cool off the dog", "Pool days", "Holi mornings"];
+/* Fun, year-round use cases as scannable tags; the accent tag invites people
+   to dream up their own. */
+const USE_CASES = ["Water fights", "Garden duty", "Bike wash", "Cool off the dog", "Pool days", "Rooftop ambush"];
 
 /* Alternating brand red / yellow so the stat row reads as a vibrant set. */
 const STAT_COLORS = ["#F8F31A", "#F8290A", "#F8F31A", "#F8290A"];
@@ -118,7 +118,7 @@ export default function MissionSection({ missionRef }) {
                     </span>
                 </div>
                 <p className="mt-6 max-w-[46ch] font-inter text-[14px] leading-relaxed text-zinc-500">
-                    Point it wherever water helps, then reimagine the rest.
+                    Point it wherever the fun is, and dream up the rest.
                 </p>
 
                 <div className="mt-14 grid grid-cols-2 gap-8 border-t border-zinc-800 pt-12 md:grid-cols-4">

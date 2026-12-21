@@ -10,7 +10,7 @@ const SITE = "https://upyourplay.in";
 const DEFAULT = {
     title: "Up Your Play · Premium Water Guns & Gel Blasters in India",
     description:
-        "Up Your Play makes premium, precision-engineered water guns and gel blasters in India, built for year-round play: gardening, pool parties, water fights and Holi.",
+        "Up Your Play makes premium, precision-engineered water guns and gel blasters in India, built for year-round play: gardening, pool parties, water fights and backyard battles.",
 };
 
 const META = {
