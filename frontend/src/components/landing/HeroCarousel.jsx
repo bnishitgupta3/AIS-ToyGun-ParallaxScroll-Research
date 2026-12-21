@@ -137,6 +137,7 @@ function HeroMarquee() {
 const TOP_MARQUEE_ITEMS = [
     "10% off your first order · UYPWELCOME10",
     "Up to 16% off bundles · SQUAD10 / SQUAD13 / SQUAD16",
+    "Pay online and get an extra 5% off",
     "Buy 2, 4 or 6 to save more",
     "Free shipping across India",
 ];
