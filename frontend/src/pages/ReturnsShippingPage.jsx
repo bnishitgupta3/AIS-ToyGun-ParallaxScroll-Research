@@ -64,14 +64,26 @@ export default function ReturnsShippingPage() {
                     approve the claim.
                 </p>
                 <p>
-                    The quickest way to start is our{" "}
-                    <Link to="/replace">replacement page</Link>. Look up your
+                    The easiest way to raise a request, and the one we
+                    recommend, is to email us. Here is all you need to do:
+                </p>
+                <ul className="list-decimal space-y-1.5 pl-5 marker:font-bold marker:text-[#F8290A]">
+                    <li>Email care@upyourplay.in within 3 days of delivery.</li>
+                    <li>Add your order ID.</li>
+                    <li>Attach your full unboxing video, from the sealed package.</li>
+                    <li>Attach clear photos of the problem.</li>
+                    <li>Write a short note on what went wrong.</li>
+                </ul>
+                <p>
+                    We review and approve eligible requests within 3 business
+                    days. Please wait for our approval before you send anything
+                    back. We do not accept items sent back without approval.
+                </p>
+                <p>
+                    You can also start on our{" "}
+                    <Link to="/replace">replacement page</Link>: look up your
                     order, pick the item and the reason, and share your video and
-                    photos. You can also email care@upyourplay.in with your
-                    order ID, the unboxing video and photos. Please wait for our
-                    approval before you send anything back. We do not accept
-                    items sent back without approval. We review and approve
-                    eligible requests within 3 business days.
+                    photos.
                 </p>
             </Section>
 
