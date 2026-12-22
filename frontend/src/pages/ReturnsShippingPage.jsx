@@ -99,11 +99,15 @@ export default function ReturnsShippingPage() {
 
             <Section heading="7. Cancellations">
                 <p>
-                    You may cancel an order before it is dispatched. As we do not
-                    process cash refunds, the value of a prepaid order will be issued
-                    as store credit (a gift card or coupon code you redeem at
-                    checkout). Once an order has shipped it cannot be cancelled,
-                    but the replacement process above still applies.
+                    We do not encourage cancellations, so please order only when
+                    you are sure. In rare, genuine cases, you can ask to cancel by
+                    emailing care@upyourplay.in before your order is dispatched. A
+                    cancellation is valid only once we approve it. If we approve a
+                    cancellation for a prepaid order, the amount is given as store
+                    credit (a gift card or coupon code you use at checkout), not a
+                    cash refund. Once an order has shipped it cannot be cancelled;
+                    if something is wrong with it, the replacement process above
+                    applies.
                 </p>
             </Section>
 
