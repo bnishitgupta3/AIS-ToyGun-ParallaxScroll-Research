@@ -1,27 +1,19 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { RefreshCw, PackageSearch, CheckCircle2, Truck } from "lucide-react";
+import { Mail, Paperclip, CheckCircle2, Truck } from "lucide-react";
 import LandingNav from "@/components/landing/LandingNav";
 import LandingFooter from "@/components/landing/LandingFooter";
 
-/* ── Request a replacement (self-serve) ──
+/* ── Request a replacement ──
    Replacements only, no cash refunds, no repairs, within 3 days of delivery,
-   and a full unboxing video is required. The actual returns engine is
-   Eshopbox's branded self-service portal (Eshopbox enforces the window +
-   exchange-only resolution, set under Settings > Customer Portal > Manage your
-   return policy — keep it set to 3 days to match this page). This page is the
-   branded entry point that hands the shopper to that portal, same pattern as
-   /track.
-
-   RETURNS_URL: the Eshopbox returns/exchange portal. Defaults to the branded
-   customer portal (which also handles tracking); confirm the exact returns URL
-   in Eshopbox and update here if it differs. */
-
-const RETURNS_URL = "https://track.upyourplay.in";
+   and a full unboxing video is required. Customers raise a request by EMAIL
+   (care@upyourplay.in); this page explains how and gives a one-tap mailto. The
+   old self-serve Eshopbox portal button was removed on request. Full rules
+   live on /returns. */
 
 const STEPS = [
-    { icon: PackageSearch, title: "Look up your order", text: "Enter your Order ID and mobile number to see what you bought." },
-    { icon: RefreshCw, title: "Pick the item and reason", text: "Choose the blaster, tell us what went wrong, and add your unboxing video and clear photos." },
+    { icon: Mail, title: "Email us", text: "Send an email to care@upyourplay.in within 3 days of delivery, with your order ID." },
+    { icon: Paperclip, title: "Add your proof", text: "Attach a full unboxing video and clear photos, and a short note on what went wrong." },
     { icon: CheckCircle2, title: "We check and approve", text: "We review your request within 3 business days." },
     { icon: Truck, title: "Pickup and replacement", text: "We arrange a free pickup and ship your replacement with fresh tracking." },
 ];
@@ -51,28 +43,26 @@ export default function ReplacePage() {
                     </p>
                 </div>
 
-                {/* ── Start CTA → Eshopbox returns portal ── */}
+                {/* ── Start CTA → email care@ (self-serve portal button removed on request) ── */}
                 <div className="reveal-up mt-12 rounded-3xl border border-black/10 bg-white/70 p-6 backdrop-blur-sm sm:p-8">
                     <div className="flex items-center gap-3">
                         <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#F8290A]/10 text-[#F8290A]">
-                            <RefreshCw size={20} strokeWidth={2} />
+                            <Mail size={20} strokeWidth={2} />
                         </span>
                         <div>
                             <h2 className="font-instrument text-[22px] leading-tight text-[#1a1a1a]">
-                                Start a replacement
+                                Email us to start
                             </h2>
                             <p className="font-inter text-[13px] text-[#1a1a1a]/55">
-                                Look up your order and raise a request in a couple of taps.
+                                Send your order ID, unboxing video and clear photos to care@upyourplay.in.
                             </p>
                         </div>
                     </div>
                     <a
-                        href={RETURNS_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href="mailto:care@upyourplay.in?subject=Replacement%20request"
                         className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-[#F8290A] px-7 py-3 font-inter text-[13px] font-semibold uppercase tracking-[0.15em] text-white shadow-[inset_0_-4px_4px_rgba(255,255,255,0.39)] transition-all hover:brightness-110"
                     >
-                        Start a replacement
+                        Email care@upyourplay.in
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
                             <path d="M5 12h14M13 5l7 7-7 7" />
                         </svg>

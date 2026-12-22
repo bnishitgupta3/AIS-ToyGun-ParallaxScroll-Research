@@ -80,10 +80,8 @@ export default function ReturnsShippingPage() {
                     back. We do not accept items sent back without approval.
                 </p>
                 <p>
-                    You can also start on our{" "}
-                    <Link to="/replace">replacement page</Link>: look up your
-                    order, pick the item and the reason, and share your video and
-                    photos.
+                    You can also see the step-by-step on our{" "}
+                    <Link to="/replace">replacement page</Link>.
                 </p>
             </Section>
 
