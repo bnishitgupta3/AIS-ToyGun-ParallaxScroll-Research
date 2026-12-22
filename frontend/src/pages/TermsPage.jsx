@@ -95,16 +95,9 @@ export default function TermsPage() {
             <Section heading="9. Complaints">
                 <p>
                     For any complaint, write to our Grievance Officer at
-                    hello@upyourplay.in. You can also reach the National Consumer
-                    Helpline (1915) or your local Consumer Disputes Redressal
-                    Commission.
+                    care@upyourplay.in.
                 </p>
             </Section>
-
-            <p className="text-[13px] text-[#1a1a1a]/45">
-                This document is a template provided for compliance scaffolding and
-                should be reviewed by qualified legal counsel before publication.
-            </p>
         </LegalLayout>
     );
 }

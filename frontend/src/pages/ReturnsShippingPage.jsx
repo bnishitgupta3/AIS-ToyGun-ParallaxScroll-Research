@@ -67,10 +67,11 @@ export default function ReturnsShippingPage() {
                     The quickest way to start is our{" "}
                     <Link to="/replace">replacement page</Link>. Look up your
                     order, pick the item and the reason, and share your video and
-                    photos. You can also email hello@upyourplay.in with your
+                    photos. You can also email care@upyourplay.in with your
                     order ID, the unboxing video and photos. Please wait for our
                     approval before you send anything back. We do not accept
-                    items sent back without approval.
+                    items sent back without approval. We review and approve
+                    eligible requests within 3 business days.
                 </p>
             </Section>
 
@@ -118,15 +119,9 @@ export default function ReturnsShippingPage() {
 
             <Section heading="10. Contact and grievance">
                 <p>
-                    For help or any complaint, write to hello@upyourplay.in. You
-                    can also call the National Consumer Helpline on 1915.
+                    For help or any complaint, write to care@upyourplay.in.
                 </p>
             </Section>
-
-            <p className="text-[13px] text-[#1a1a1a]/45">
-                This document is a template provided for compliance scaffolding and
-                should be reviewed by qualified legal counsel before publication.
-            </p>
         </LegalLayout>
     );
 }

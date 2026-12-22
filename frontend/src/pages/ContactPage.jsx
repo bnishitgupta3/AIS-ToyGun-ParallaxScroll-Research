@@ -19,8 +19,8 @@ const CHANNELS = [
         icon: Mail,
         title: "Email us",
         blurb: "Quick responses, and we don't spam.",
-        value: "hello@upyourplay.in",
-        href: "mailto:hello@upyourplay.in",
+        value: "care@upyourplay.in",
+        href: "mailto:care@upyourplay.in",
     },
     {
         icon: MessageCircle,

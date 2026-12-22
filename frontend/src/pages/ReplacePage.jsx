@@ -22,7 +22,7 @@ const RETURNS_URL = "https://track.upyourplay.in";
 const STEPS = [
     { icon: PackageSearch, title: "Look up your order", text: "Enter your Order ID and mobile number to see what you bought." },
     { icon: RefreshCw, title: "Pick the item and reason", text: "Choose the blaster, tell us what went wrong, and add your unboxing video and clear photos." },
-    { icon: CheckCircle2, title: "We check and approve", text: "We review your request, usually within a day." },
+    { icon: CheckCircle2, title: "We check and approve", text: "We review your request within 3 business days." },
     { icon: Truck, title: "Pickup and replacement", text: "We arrange a free pickup and ship your replacement with fresh tracking." },
 ];
 
@@ -126,10 +126,10 @@ export default function ReplacePage() {
                     <p className="mt-3">
                         Stuck, or past the window? Email{" "}
                         <a
-                            href="mailto:hello@upyourplay.in?subject=Replacement%20help"
+                            href="mailto:care@upyourplay.in?subject=Replacement%20help"
                             className="font-semibold text-[#F8290A] underline underline-offset-2"
                         >
-                            hello@upyourplay.in
+                            care@upyourplay.in
                         </a>{" "}
                         with your order ID, your unboxing video and clear photos of the
                         problem, and we will help.

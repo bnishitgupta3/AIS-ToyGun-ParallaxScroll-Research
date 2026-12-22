@@ -94,16 +94,11 @@ export default function PrivacyPolicyPage() {
                 </p>
                 <p>
                     Grievance Officer, Up Your Play<br />
-                    Email: hello@upyourplay.in<br />
+                    Email: care@upyourplay.in<br />
                     We aim to reply to complaints within 24 hours and solve them
                     within the time the law allows.
                 </p>
             </Section>
-
-            <p className="text-[13px] text-[#1a1a1a]/45">
-                This document is a template provided for compliance scaffolding and
-                should be reviewed by qualified legal counsel before publication.
-            </p>
         </LegalLayout>
     );
 }

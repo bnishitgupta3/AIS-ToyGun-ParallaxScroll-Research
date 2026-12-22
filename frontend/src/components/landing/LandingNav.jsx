@@ -4,7 +4,7 @@ import { useCart } from "@/lib/cart";
 import { scrollToSection } from "@/lib/scrollToSection";
 import { asset } from "@/lib/asset";
 import { PRODUCTS } from "@/components/landing/ArsenalSection";
-import { Mail, PackageSearch, RefreshCw, User } from "lucide-react";
+import { Mail, PackageSearch, User } from "lucide-react";
 
 /* Homepage section anchors (smooth-scroll on home, route-then-scroll elsewhere).
    Mission removed from the nav per request; the section still exists on the page. */
@@ -34,7 +34,6 @@ const EXPERIENCE_NAV = [
 /* "Support" dropdown → help pages. Icon-based rows (no product thumbnail). */
 const SUPPORT_NAV = [
     { name: "Track your order",    to: "/track",   Icon: PackageSearch, sub: "Where is my order?" },
-    { name: "Returns & replacements", to: "/replace", Icon: RefreshCw,     sub: "Replace within 3 days" },
     { name: "Contact",             to: "/contact", Icon: Mail,          sub: "Help, orders, grievances" },
 ];
 

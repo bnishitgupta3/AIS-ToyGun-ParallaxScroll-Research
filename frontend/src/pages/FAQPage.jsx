@@ -70,11 +70,11 @@ export default function FAQPage() {
             <Section heading="My blaster arrived damaged or faulty. What do I do?">
                 <p>
                     Tell us within 3 days of delivery. Email{" "}
-                    <a href="mailto:hello@upyourplay.in" className="text-[#F8290A] underline-offset-2 hover:underline">
-                        hello@upyourplay.in
+                    <a href="mailto:care@upyourplay.in" className="text-[#F8290A] underline-offset-2 hover:underline">
+                        care@upyourplay.in
                     </a>{" "}
                     with your order ID, a full unboxing video and clear photos of
-                    the problem. Once we approve it, we arrange a free
+                    the problem. We review and approve eligible requests within 3 business days, then we arrange a free
                     replacement at no extra cost. If the same item is out of
                     stock, you get a product of equal value or store credit. We do
                     not give cash refunds.
@@ -93,8 +93,8 @@ export default function FAQPage() {
                 <p>
                     Once your order ships, you get a tracking link by email and
                     SMS. For any help, contact{" "}
-                    <a href="mailto:hello@upyourplay.in" className="text-[#F8290A] underline-offset-2 hover:underline">
-                        hello@upyourplay.in
+                    <a href="mailto:care@upyourplay.in" className="text-[#F8290A] underline-offset-2 hover:underline">
+                        care@upyourplay.in
                     </a>{" "}
                     with your order ID.
                 </p>
