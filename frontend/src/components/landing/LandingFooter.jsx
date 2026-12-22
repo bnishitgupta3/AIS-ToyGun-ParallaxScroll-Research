@@ -73,8 +73,8 @@ export default function LandingFooter() {
                             className="h-8 w-auto"
                         />
                         <p className="mt-5 max-w-[36ch] text-sm leading-relaxed text-zinc-400">
-                            Engineering precision-grade water guns and gel blasters
-                            for players who love serious play.
+                            We build strong, precise water guns and gel blasters
+                            for people who love to play.
                         </p>
                         <div className="mt-8 flex items-center gap-3">
                             {SOCIALS.map((s) => (
@@ -94,7 +94,7 @@ export default function LandingFooter() {
                             Drop Alerts
                         </span>
                         <p className="mt-2 text-sm text-zinc-500">
-                            New drops, limited colorways, and early access. First in your inbox.
+                            New launches, limited colours and early access. First in your inbox.
                         </p>
                         {status !== "success" && (
                             /* Dotted arrow nudging toward the signup field — large

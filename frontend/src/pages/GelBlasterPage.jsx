@@ -31,9 +31,9 @@ export default function GelBlasterPage() {
                         <span className="text-[#1a1a1a]/50">is on the way.</span>
                     </h1>
                     <p className="mt-6 max-w-xl font-inter text-[15px] leading-relaxed text-[#1a1a1a]/65 sm:text-[17px]">
-                        The Crimson gel blaster is in the works. Register your interest and we'll
-                        give you first access the day it drops, plus a launch-day offer. No spam,
-                        just the drop.
+                        The Crimson gel blaster is coming soon. Register your interest and we'll
+                        give you first access the day it launches, plus a launch-day offer. No spam,
+                        just the launch news.
                     </p>
                 </div>
 

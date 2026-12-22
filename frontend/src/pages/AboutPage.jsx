@@ -17,16 +17,16 @@ const STATS = [
 
 const VALUES = [
     {
-        title: "Precision engineering",
-        body: "Every component is CNC-checked and stress-tested. We build instruments of play, designed to last, designed to delight.",
+        title: "Built with care",
+        body: "We check and test every part. We build blasters that last and feel great to use.",
     },
     {
-        title: "Engineered to thrill",
-        body: "Drum-fed magazines, electric drives and calibrated pressure systems deliver the range, accuracy and power that turn a splash into an experience.",
+        title: "Built for fun",
+        body: "Big tanks, electric motors and strong water pressure give you the range, aim and power that make every splash exciting.",
     },
     {
-        title: "Built for the field",
-        body: "Weather-sealed shells, fast-charge Li-Po cores and zero-jam geometry mean you spend the afternoon playing, not fixing.",
+        title: "Built to last",
+        body: "Tough, water-sealed bodies and fast-charging batteries mean you spend the day playing, not fixing.",
     },
 ];
 
@@ -48,13 +48,12 @@ export default function AboutPage() {
                 </h1>
 
                 <p className="reveal-up mt-8 max-w-2xl font-inter text-[16px] leading-relaxed text-[#1a1a1a]/65 md:text-[18px]">
-                    Up Your Play was born from a love of play. Every sunny
-                    weekend deserves a blaster that's a joy to hold and a
-                    thrill to fire. So we brought serious engineering to the
-                    fun: precision barrels, electric drives and drum-fed
-                    capacity, built for garden duty, beaches, water parks,
-                    society lawns, farmhouse pools, rooftops and the backyards
-                    where the best memories get made, the year round.
+                    Up Your Play started from a love of play. Every sunny
+                    weekend deserves a blaster that feels great to hold and fun
+                    to fire. So we built ours with care: strong barrels,
+                    electric motors and big tanks, made for garden duty,
+                    beaches, water parks, lawns, pools, rooftops and the
+                    backyards where the best memories are made, all year round.
                 </p>
 
                 {/* ── Stats ── */}

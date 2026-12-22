@@ -44,7 +44,7 @@ export default function HeroOverlay() {
             >
                 <span className="h-px w-12 bg-zinc-900/30" />
                 <span data-testid="hero-subtitle">
-                    Electric Water Gun · Drum-Fed
+                    Electric Water Gun · 300ml Tank
                 </span>
                 <span className="h-px w-12 bg-zinc-900/30" />
             </div>

@@ -6,7 +6,7 @@ const CRIMSON_PRODUCT = {
     name:        "Crimson Blaster",
     code:        "Crimson·MB",
     category:    "Gel Blaster",
-    tagline:     "Gel Blaster · High Velocity · Full Auto",
+    tagline:     "Gel Blaster · Fast · Full Auto",
     eyebrow:     "/// Up Your Play · 2026",
     accentColor: "#ef4444",   // tactical red
     accentDeep:  "#b91c1c",
@@ -20,8 +20,8 @@ const CRIMSON_PRODUCT = {
     ],
     specsTitle: ["Built to", "Dominate the", "Field."],
     specsDescription:
-        "Crimson digital-camo shell, integrated muffler barrel, and a " +
-        "10,000-bead hopper. The full spec drops at launch.",
+        "Crimson camo body, a built-in muffler barrel, and a " +
+        "10,000-bead tank. Full details at launch.",
     version:     "v1.0.0 · Crimson-MB",
     unitLabel:   "7B-CMB",
     homeLink:    "/",

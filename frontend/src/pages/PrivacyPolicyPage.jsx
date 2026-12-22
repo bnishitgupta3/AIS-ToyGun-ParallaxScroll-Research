@@ -3,102 +3,100 @@ import ManageCookies from "@/components/ManageCookies";
 
 export default function PrivacyPolicyPage() {
     return (
-        <LegalLayout title="Privacy Policy" updated="5 October 2026">
+        <LegalLayout title="Privacy Policy" updated="22 December 2026">
             <p>
-                This Privacy Policy describes how Up Your Play, a brand operated by
-                Sri Stita Machinery Pvt Ltd ("we", "us", "our"), collects, uses,
-                stores, discloses and protects your personal data when you visit or
-                purchase from our website. We are committed to
-                handling your information in accordance with the Information
-                Technology Act, 2000, the IT (Reasonable Security Practices and
-                Procedures and Sensitive Personal Data or Information) Rules, 2011,
-                and the Digital Personal Data Protection Act, 2023 (DPDP Act).
+                This policy explains how Up Your Play, a brand run by Sri Stita
+                Machinery Pvt Ltd ("we", "us", "our"), collects, uses, stores,
+                shares and protects your personal data when you visit or buy from
+                our website. We handle your data in line with the Information
+                Technology Act, 2000, the IT (Reasonable Security Practices)
+                Rules, 2011, and the Digital Personal Data Protection Act, 2023
+                (DPDP Act).
             </p>
 
-            <Section heading="1. Information we collect">
+            <Section heading="1. What we collect">
                 <p>
-                    We may collect: (a) identity and contact data (name, email,
-                    phone, billing and shipping address); (b) order and transaction
-                    data; (c) technical data (IP address, device, browser, usage);
-                    and (d) any information you voluntarily provide via forms or
-                    support requests. We do not collect sensitive personal data
-                    beyond what is necessary to process your order.
+                    We may collect: (a) your name, email, phone, and billing and
+                    shipping address; (b) your order and payment details; (c)
+                    technical data like your IP address, device, browser and how
+                    you use the site; and (d) anything you share with us through
+                    forms or support messages. We do not collect more sensitive
+                    data than we need to process your order.
                 </p>
             </Section>
 
-            <Section heading="2. How we use your information">
+            <Section heading="2. How we use it">
                 <p>
-                    Your data is used to process and deliver orders, provide
-                    customer support, send service and (with consent) marketing
-                    communications, prevent fraud, comply with legal obligations,
-                    and improve our products and website.
+                    We use your data to process and deliver orders, give you
+                    support, send order updates and (with your consent) offers,
+                    stop fraud, follow the law, and make our products and website
+                    better.
                 </p>
             </Section>
 
-            <Section heading="3. Consent and your rights">
+            <Section heading="3. Your consent and rights">
                 <p>
-                    By using our website you consent to this Policy. Under the DPDP
-                    Act you have the right to access, correct, update and erase your
-                    personal data, to withdraw consent, and to grievance redressal.
-                    You may exercise these rights by contacting our Grievance Officer
-                    below.
+                    When you use our website, you agree to this policy. Under the
+                    DPDP Act you can see, correct, update and delete your personal
+                    data, take back your consent, and raise a complaint. To do
+                    this, contact our Grievance Officer below.
                 </p>
             </Section>
 
-            <Section heading="4. Sharing and disclosure">
+            <Section heading="4. Who we share it with">
                 <p>
-                    We share data only with trusted service providers (payment
-                    gateways, logistics/courier partners, analytics) strictly for
-                    fulfilling your order, and where required by law. We never sell
-                    your personal data.
+                    We share your data only with trusted partners (payment
+                    gateways, courier partners, analytics) and only to complete
+                    your order, or when the law requires it. We never sell your
+                    personal data.
                 </p>
             </Section>
 
-            <Section heading="5. Payment security">
+            <Section heading="5. Payment safety">
                 <p>
-                    Payments are processed through RBI-compliant, PCI-DSS certified
-                    payment gateways. We do not store your full card details on our
+                    Payments go through RBI-approved, PCI-DSS certified payment
+                    gateways. We do not store your full card details on our
                     servers.
                 </p>
             </Section>
 
             <Section heading="6. Cookies">
                 <p>
-                    We use cookies and similar technologies to keep the site
-                    functional and to understand usage. You can control cookies
-                    through your browser settings, or turn analytics cookies off
-                    (or back on) for this browser here:
+                    We use cookies and similar tools to keep the site working and
+                    to see how it is used. You can control cookies in your browser
+                    settings, or turn analytics cookies off (or back on) for this
+                    browser here:
                 </p>
                 <ManageCookies />
             </Section>
 
-            <Section heading="7. Data retention & security">
+            <Section heading="7. How long we keep it, and how we protect it">
                 <p>
-                    We retain personal data only as long as necessary for the
-                    purposes above or as required by law, and apply reasonable
-                    security practices to protect it against unauthorised access,
-                    alteration or disclosure.
+                    We keep your data only as long as we need it for the reasons
+                    above, or as long as the law requires. We use reasonable
+                    security steps to protect it from unauthorised access, change
+                    or sharing.
                 </p>
             </Section>
 
             <Section heading="8. Children">
                 <p>
-                    Our products are recreational water toys intended for use under
-                    adult supervision. We do not knowingly collect data from
-                    children without verifiable parental consent.
+                    Our products are water toys meant for use with adult
+                    supervision. We do not knowingly collect data from children
+                    without a parent's clear consent.
                 </p>
             </Section>
 
             <Section heading="9. Grievance Officer">
                 <p>
-                    In accordance with the IT Act, 2000 and the DPDP Act, 2023, the
-                    Grievance Officer can be reached at:
+                    As required by the IT Act, 2000 and the DPDP Act, 2023, you
+                    can reach our Grievance Officer at:
                 </p>
                 <p>
                     Grievance Officer, Up Your Play<br />
                     Email: hello@upyourplay.in<br />
-                    We aim to acknowledge complaints within 24 hours and resolve
-                    them within the timelines prescribed by law.
+                    We aim to reply to complaints within 24 hours and solve them
+                    within the time the law allows.
                 </p>
             </Section>
 

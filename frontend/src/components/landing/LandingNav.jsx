@@ -34,7 +34,7 @@ const EXPERIENCE_NAV = [
 /* "Support" dropdown → help pages. Icon-based rows (no product thumbnail). */
 const SUPPORT_NAV = [
     { name: "Track your order",    to: "/track",   Icon: PackageSearch, sub: "Where is my order?" },
-    { name: "Returns & exchanges", to: "/replace", Icon: RefreshCw,     sub: "Replace within 6 days" },
+    { name: "Returns & replacements", to: "/replace", Icon: RefreshCw,     sub: "Replace within 3 days" },
     { name: "Contact",             to: "/contact", Icon: Mail,          sub: "Help, orders, grievances" },
 ];
 

@@ -5,11 +5,13 @@ import LandingNav from "@/components/landing/LandingNav";
 import LandingFooter from "@/components/landing/LandingFooter";
 
 /* ── Request a replacement (self-serve) ──
-   Replacements only, no cash refunds, within 6 days of delivery. The actual
-   returns engine is Eshopbox's branded self-service portal (Eshopbox enforces
-   the 6-day window + exchange-only resolution, set under Settings > Customer
-   Portal > Manage your return policy). This page is the branded entry point
-   that hands the shopper to that portal, same pattern as /track.
+   Replacements only, no cash refunds, no repairs, within 3 days of delivery,
+   and a full unboxing video is required. The actual returns engine is
+   Eshopbox's branded self-service portal (Eshopbox enforces the window +
+   exchange-only resolution, set under Settings > Customer Portal > Manage your
+   return policy — keep it set to 3 days to match this page). This page is the
+   branded entry point that hands the shopper to that portal, same pattern as
+   /track.
 
    RETURNS_URL: the Eshopbox returns/exchange portal. Defaults to the branded
    customer portal (which also handles tracking); confirm the exact returns URL
@@ -18,10 +20,10 @@ import LandingFooter from "@/components/landing/LandingFooter";
 const RETURNS_URL = "https://track.upyourplay.in";
 
 const STEPS = [
-    { icon: PackageSearch, title: "Look up your order", text: "Enter your Order ID and mobile number to pull up what you bought." },
-    { icon: RefreshCw, title: "Pick the item & reason", text: "Choose the blaster to replace and tell us what went wrong." },
-    { icon: CheckCircle2, title: "We approve it", text: "We review the request, usually within a day." },
-    { icon: Truck, title: "Pickup & replacement", text: "We arrange a free pickup and ship your replacement with fresh tracking." },
+    { icon: PackageSearch, title: "Look up your order", text: "Enter your Order ID and mobile number to see what you bought." },
+    { icon: RefreshCw, title: "Pick the item and reason", text: "Choose the blaster, tell us what went wrong, and add your unboxing video and clear photos." },
+    { icon: CheckCircle2, title: "We check and approve", text: "We review your request, usually within a day." },
+    { icon: Truck, title: "Pickup and replacement", text: "We arrange a free pickup and ship your replacement with fresh tracking." },
 ];
 
 export default function ReplacePage() {
@@ -42,10 +44,10 @@ export default function ReplacePage() {
                         Need a replacement?
                     </h1>
                     <p className="mt-5 max-w-xl font-inter text-[15px] leading-relaxed text-[#1a1a1a]/65 sm:text-[17px]">
-                        If your blaster arrived damaged, defective, or not as described,
-                        we will replace it. We do replacements, not cash refunds, so you
-                        end up with a working blaster, fast. Just start a request within
-                        6 days of delivery.
+                        If your blaster reached you damaged, faulty, or the wrong item,
+                        we will replace it. We do replacements only, not cash refunds,
+                        and we do not repair products. Raise a request within 3 days of
+                        delivery, and keep your unboxing video ready.
                     </p>
                 </div>
 
@@ -109,11 +111,13 @@ export default function ReplacePage() {
                 <div className="reveal-up mt-6 rounded-2xl border border-black/10 bg-white/55 p-6 font-inter text-[14px] leading-relaxed text-[#1a1a1a]/65 backdrop-blur-sm">
                     <p>
                         <span className="font-semibold text-[#1a1a1a]">Good to know:</span>{" "}
-                        replacements are within 6 days of delivery, for items that are
-                        damaged, defective, or not as described. The product should be
-                        unused and in its original packaging with all accessories. Used
-                        gel beads and refills are not eligible unless they were defective
-                        on arrival. Full details are on our{" "}
+                        replacements are for items that reached you damaged, faulty, or
+                        wrong. Raise your request within 3 days of delivery. The item
+                        must be unused and in its original box with all accessories, and
+                        you must share a full unboxing video (start filming before you
+                        open the sealed package). We do replacements only, no cash refunds
+                        and no repairs. Used gel beads and refills are not eligible unless
+                        they were faulty on arrival. Full details are on our{" "}
                         <Link to="/returns" className="font-semibold text-[#F8290A] underline underline-offset-2">
                             Returns &amp; Shipping
                         </Link>{" "}
@@ -127,8 +131,8 @@ export default function ReplacePage() {
                         >
                             hello@upyourplay.in
                         </a>{" "}
-                        with your order ID and clear photos or a video of the issue, and
-                        we will sort it out.
+                        with your order ID, your unboxing video and clear photos of the
+                        problem, and we will help.
                     </p>
                 </div>
             </main>

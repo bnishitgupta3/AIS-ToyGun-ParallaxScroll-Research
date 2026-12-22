@@ -57,7 +57,7 @@ const DEFAULTS = {
         { label: "MODE",         value: "Semi · Burst · Auto" },
     ],
     specsTitle:        ["Built for", "The Backyard", "Battle."],
-    specsDescription:  "Drum-fed, electric drive, full-auto rated.",
+    specsDescription:  "Electric, no pumping, non-stop fire.",
     version:           "v1.0.0 · UYP-001",
     unitLabel:         "7B-001 · In stock",
     homeLink:          "/",

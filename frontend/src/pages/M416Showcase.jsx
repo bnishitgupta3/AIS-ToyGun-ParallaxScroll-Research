@@ -6,7 +6,7 @@ const M416_PRODUCT = {
     name:        "M416",
     code:        "M416",
     category:    "Water Gun",
-    tagline:     "Fully Electric · Automatic · Trigger-Only",
+    tagline:     "Fully Electric · Automatic · No Pumping",
     eyebrow:     "/// Up Your Play · 2026",
     accentColor: "#3b82f6",   // electric blue
     accentDeep:  "#1d4ed8",
@@ -21,8 +21,8 @@ const M416_PRODUCT = {
     ],
     specsTitle: ["Engineered for", "Maximum", "Range."],
     specsDescription:
-        "Zero pumping, zero priming. Just pull the trigger. The motor " +
-        "delivers full-auto fire from a 300 ml tank.",
+        "No pumping needed. Just pull the trigger. The motor gives " +
+        "non-stop fire from a 300 ml tank.",
     version:     "v1.0.0 · M416",
     unitLabel:   "7B-416 · In stock",
     homeLink:    "/",

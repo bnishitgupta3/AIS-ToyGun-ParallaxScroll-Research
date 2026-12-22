@@ -10,8 +10,8 @@ import LandingFooter from "@/components/landing/LandingFooter";
 const VALUES = [
     {
         icon: Rocket,
-        title: "Early-stage upside",
-        blurb: "Join before the launch and help shape the brand, the product and the culture from day one.",
+        title: "Get in early",
+        blurb: "Join before the launch and help shape the brand, the product and the team from day one.",
     },
     {
         icon: Hammer,
@@ -57,9 +57,9 @@ export default function CareersPage() {
                     </h1>
                     <p className="mt-5 max-w-xl font-inter text-[15px] leading-relaxed text-[#1a1a1a]/65 sm:text-[17px]">
                         We're building India's most-loved water blaster brand from the
-                        ground up, small team, big ambitions, and a genuine obsession
-                        with making play better. If that sounds like your kind of
-                        mischief, let's talk.
+                        ground up. Small team, big plans, and we really care about
+                        making play better. If that sounds like your kind of fun,
+                        let's talk.
                     </p>
                 </div>
 

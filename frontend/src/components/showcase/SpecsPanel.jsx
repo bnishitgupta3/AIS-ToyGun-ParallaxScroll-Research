@@ -58,8 +58,8 @@ export default function SpecsPanel() {
                     <span className="text-[color:var(--accent)]">Battle.</span>
                 </h2>
                 <p className="mt-2 max-w-[34ch] text-sm leading-relaxed text-zinc-600">
-                    Zero pumping, zero priming. Just pull the trigger. An
-                    electric drive delivers full-auto fire from a 300 ml tank.
+                    No pumping needed. Just pull the trigger. An electric motor
+                    gives non-stop fire from a 300 ml tank.
                 </p>
 
                 <ul className="mt-4 space-y-0">

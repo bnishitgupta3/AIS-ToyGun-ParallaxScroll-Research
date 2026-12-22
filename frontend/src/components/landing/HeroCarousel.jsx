@@ -43,11 +43,11 @@ const cutout = (img) =>
 const COPY = {
     p0: {
         badge: "Bestseller",
-        desc: "Drum-fed 300ml tank, soaks up to 10m.",
+        desc: "300ml tank, soaks up to 10m. No pumping.",
     },
     p1: {
         badge: "Crowd favourite",
-        desc: "Auto-fire 300ml drum, built for backyard battles.",
+        desc: "Fast fire, 300ml tank, built for backyard battles.",
     },
     p2: {
         badge: "Coming soon",
@@ -67,7 +67,7 @@ const SQUAD_SLIDE = {
     sub: "Bundle",
     lead: "Bigger squad,",
     emph: "bigger savings.",
-    desc: "An EXTRA discount, stacked on top of our launch prices.",
+    desc: "Extra savings on top of our launch prices.",
     perks: ["Up to 16% EXTRA off", "Free shipping, no minimum"],
 };
 
@@ -90,7 +90,7 @@ const MARQUEE_ITEMS = [
     { t: "Proudly Made in India", hot: true },
     { t: "BIS certified", hot: true },
     { t: "10+ quality checks" },
-    { t: "300ml drum-fed tank" },
+    { t: "300ml tank" },
     { t: "Up to 3-4 hrs play time" },
 ];
 const MARQUEE_REEL = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];

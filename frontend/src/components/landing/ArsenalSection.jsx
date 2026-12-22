@@ -104,7 +104,7 @@ export const PRODUCTS = [
     {
         id: "p0",
         name: "MP5K",
-        tagline: "Fully Electric · Automatic · Trigger-Only",
+        tagline: "Fully Electric · Automatic · No Pumping",
         link: "/product/mp5k",
         image: "mp5k.jpg",
         // Colourways — tile swatch switcher. colors[0] = default. Each colour has
@@ -128,7 +128,7 @@ export const PRODUCTS = [
     {
         id: "p1",
         name: "M416",
-        tagline: "Fully Electric · Automatic · Trigger-Only",
+        tagline: "Fully Electric · Automatic · No Pumping",
         link: "/product/m416",
         image: "m416.jpg",
         colors: [
@@ -149,7 +149,7 @@ export const PRODUCTS = [
     {
         id: "p2",
         name: "Crimson Blaster",
-        tagline: "Gel Blaster · High Velocity · Tactical",
+        tagline: "Gel Blaster · Fast · Tactical",
         link: "/product/crimson",
         image: "crimson.jpg",
         accent: "#ef4444",

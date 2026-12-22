@@ -39,8 +39,8 @@ export default function NotFoundPage() {
                     className="mt-6 max-w-md font-inter text-[15px] leading-relaxed text-[#1a1a1a]/60 md:text-[17px]"
                 >
                     This page slipped away like water through your fingers. The
-                    page you're after doesn't exist, but the arsenal is just a
-                    click away. Reload, regroup, re-engage.
+                    page you want is not here, but the arsenal is just one click
+                    away.
                 </motion.p>
 
                 <motion.div

@@ -156,7 +156,7 @@ function Panel({ units, mrpTotal, pct, finalTotal, youSave, contents, onCheckout
                 )}
             </div>
             <p className="mt-1 font-inter text-[12px] text-[#1a1a1a]/55">
-                An <span className="font-bold text-[#F8290A]">EXTRA</span> discount, stacked on top of our sale prices.
+                An <span className="font-bold text-[#F8290A]">EXTRA</span> discount on top of our sale prices.
             </p>
 
             {/* Tier progress — nodes on the bar, each discount % aligned beneath its
@@ -200,10 +200,10 @@ function Panel({ units, mrpTotal, pct, finalTotal, youSave, contents, onCheckout
 
             <p className="mt-4 text-center font-inter text-[14px] font-bold leading-snug text-[#1a1a1a]/80">
                 {units === 0
-                    ? "Add blasters to unlock an EXTRA bundle discount."
+                    ? "Add blasters to get an EXTRA bundle discount."
                     : next
                         ? `Add ${next.units - units} more for an EXTRA ${next.pct}% off${next.perk ? " + " + next.perk : ""}.`
-                        : "Max EXTRA discount unlocked."}
+                        : "Max EXTRA discount reached."}
             </p>
 
             {/* Contents */}

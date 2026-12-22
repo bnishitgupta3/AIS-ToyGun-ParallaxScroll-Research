@@ -243,7 +243,7 @@ export default function ContactPage() {
 
                 {/* ── Footer note ── */}
                 <p className="mt-12 font-inter text-[13px] text-[#1a1a1a]/45">
-                    Prefer self-serve? Most answers live on our{" "}
+                    Want quick answers on your own? Most are on our{" "}
                     <Link to="/faq" className="text-[#F8290A] underline-offset-2 hover:underline">
                         FAQ
                     </Link>{" "}

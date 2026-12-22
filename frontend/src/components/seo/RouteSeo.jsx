@@ -43,7 +43,7 @@ const META = {
     "/replace": {
         title: "Request a Replacement · Up Your Play",
         description:
-            "Start a replacement for your Up Your Play order. Replacements, not refunds, within 6 days of delivery for damaged, defective or incorrect items.",
+            "Start a replacement for your Up Your Play order. Replacements only, no refunds, within 3 days of delivery for damaged, faulty or wrong items. A full unboxing video is needed.",
     },
     "/careers": {
         title: "Careers at Up Your Play · Come Make a Splash",
@@ -53,7 +53,7 @@ const META = {
     "/returns": {
         title: "Returns & Shipping · Up Your Play",
         description:
-            "Up Your Play returns, replacements and shipping policy for orders across India.",
+            "Up Your Play replacement and shipping policy for orders across India. Replacements only, no cash refunds, no repairs, within 3 days of delivery.",
     },
     "/privacy": {
         title: "Privacy Policy · Up Your Play",
@@ -66,9 +66,9 @@ const META = {
             "The terms governing use of the Up Your Play website and purchase of our products under Indian law.",
     },
     "/product/mp5k": {
-        title: "MP5K Water Gun · Electric, Drum-Fed, Full Auto · Up Your Play",
+        title: "MP5K Water Gun · Electric, 300ml Tank, No Pumping · Up Your Play",
         description:
-            "The Up Your Play MP5K: an electric, drum-fed, full-auto water gun engineered for long range and relentless soaking.",
+            "The Up Your Play MP5K: an electric water gun with a 300ml tank, built for long range and non-stop soaking. No pumping needed.",
     },
     "/product/m416": {
         title: "M416 · Long-Range Water Gun · Up Your Play",
@@ -76,9 +76,9 @@ const META = {
             "The Up Your Play M416: long-range, drum-mag, precision water gun built for backyard dominance.",
     },
     "/product/crimson": {
-        title: "Crimson Blaster · High-Velocity Gel Blaster · Up Your Play",
+        title: "Crimson Blaster · Fast Gel Blaster · Up Your Play",
         description:
-            "The Up Your Play Crimson Blaster: a high-velocity tactical gel blaster for fast-paced outdoor play.",
+            "The Up Your Play Crimson Blaster: a fast, tactical gel blaster for quick outdoor play.",
     },
     "/coming-soon": {
         title: "Coming Soon · Up Your Play",

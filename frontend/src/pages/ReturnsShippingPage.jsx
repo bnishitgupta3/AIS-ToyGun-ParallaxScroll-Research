@@ -3,69 +3,88 @@ import LegalLayout, { Section } from "@/components/legal/LegalLayout";
 
 export default function ReturnsShippingPage() {
     return (
-        <LegalLayout title="Returns & Shipping Policy" updated="5 October 2026">
+        <LegalLayout title="Returns & Shipping Policy" updated="22 December 2026">
             <p>
-                This policy explains how we ship orders and handle returns,
-                replacements and cancellations. The Up Your Play brand and website
-                are operated by Sri Stita Machinery Pvt Ltd. We follow the Consumer
-                Protection (E-Commerce) Rules, 2020 and the Consumer Protection Act,
-                2019.
+                This page explains how we ship your order and how replacements,
+                cancellations and shipping work. Up Your Play is a brand run by
+                Sri Stita Machinery Pvt Ltd. We follow the Consumer Protection
+                (E-Commerce) Rules, 2020 and the Consumer Protection Act, 2019.
+                Please read this before you ask for a replacement.
             </p>
 
-            <Section heading="1. Shipping & delivery">
+            <Section heading="1. Shipping and delivery">
                 <p>
-                    We ship across India through reputed courier partners. Orders are
-                    typically dispatched within 1 to 3 business days and delivered
-                    within 3 to 8 business days depending on your location. Delivery
-                    timelines are indicative; remote PIN codes may take longer.
-                    Shipping charges, if any, are shown at checkout.
+                    We ship all over India through trusted courier partners. We
+                    usually pack and send your order in 1 to 3 working days. It
+                    then reaches you in about 3 to 8 working days, based on where
+                    you live. Far PIN codes can take a little longer. Any shipping
+                    charge is shown at checkout.
                 </p>
             </Section>
 
-            <Section heading="2. Order tracking">
+            <Section heading="2. Track your order">
                 <p>
-                    Once dispatched, you will receive a tracking link by email, SMS or
-                    WhatsApp. For any delivery concern, contact us with your order ID.
+                    Once we ship, you get a tracking link by email, SMS or
+                    WhatsApp. If you have any worry about delivery, write to us
+                    with your order ID.
                 </p>
             </Section>
 
-            <Section heading="3. Replacements, not refunds">
+            <Section heading="3. Replacements only. No refunds. No repairs.">
                 <p>
-                    We want you to love your blaster, so we offer replacements rather
-                    than cash refunds. If something arrives damaged, defective, or not
-                    as described, we will replace it. We do not provide cash refunds.
+                    We do not give cash refunds. We do not repair or service
+                    products. If something is wrong with your order, we make it
+                    right by sending you a replacement. That is the only way we
+                    fix a problem.
                 </p>
             </Section>
 
-            <Section heading="4. Replacement window & conditions">
+            <Section heading="4. When you can ask for a replacement">
                 <p>
-                    You may request a replacement within 6 days of delivery for items
-                    that are damaged, defective, or not as described. The product must
-                    be unused and returned in its original packaging with all
-                    accessories. For hygiene and safety, used gel beads and refills are
-                    not eligible unless they were defective on arrival.
+                    We replace an item only when the fault is from our side:
                 </p>
+                <ul className="list-disc space-y-1.5 pl-5 marker:text-[#F8290A]">
+                    <li>It reached you damaged.</li>
+                    <li>It has a making defect.</li>
+                    <li>You got the wrong item.</li>
+                </ul>
                 <p>
-                    The fastest way to start is our self-serve{" "}
-                    <Link to="/replace">replacement page</Link>: look up your order,
-                    pick the item and reason, and we arrange a free pickup and ship
-                    your replacement with fresh tracking, at no extra cost. You can
-                    also email hello@upyourplay.in with your order ID and clear
-                    photos or a video of the issue (an unboxing video helps us process
-                    it faster).
+                    You must tell us within 3 days of delivery. The item must be
+                    unused and in its original box with all parts and
+                    accessories. We cannot accept "changed my mind" requests.
                 </p>
             </Section>
 
-            <Section heading="5. If a replacement is unavailable">
+            <Section heading="5. Proof we need (unboxing video is a must)">
                 <p>
-                    If the same item is out of stock, we will offer a replacement with
-                    a product of equal value, or issue store credit (a gift card or
-                    coupon code you redeem at checkout) of the same amount, valid for
-                    12 months from the date of issue.
+                    To approve a replacement, we need a full unboxing video.
+                    Start recording before you open the sealed package and keep
+                    filming until the product is fully out. Also send clear
+                    photos of the problem. Without an unboxing video, we cannot
+                    approve the claim.
+                </p>
+                <p>
+                    The quickest way to start is our{" "}
+                    <Link to="/replace">replacement page</Link>. Look up your
+                    order, pick the item and the reason, and share your video and
+                    photos. You can also email hello@upyourplay.in with your
+                    order ID, the unboxing video and photos. Please wait for our
+                    approval before you send anything back. We do not accept
+                    items sent back without approval.
                 </p>
             </Section>
 
-            <Section heading="6. Cancellations">
+            <Section heading="6. If the same item is out of stock">
+                <p>
+                    If we cannot replace with the same item, we will send a
+                    product of equal value, or give you store credit (a gift card
+                    or coupon code you use at checkout) for the same amount. Store
+                    credit is valid for 12 months from the day we issue it. We do
+                    not give cash back.
+                </p>
+            </Section>
+
+            <Section heading="7. Cancellations">
                 <p>
                     You may cancel an order before it is dispatched. As we do not
                     process cash refunds, the value of a prepaid order will be issued
@@ -75,28 +94,32 @@ export default function ReturnsShippingPage() {
                 </p>
             </Section>
 
-            <Section heading="7. Items not eligible for replacement">
+            <Section heading="8. What we cannot replace">
                 <p>
-                    Replacements do not apply to items damaged through misuse, normal
-                    wear, or water damage from improper use, products returned without
-                    their original packaging and accessories, or used consumables such
-                    as gel beads, unless the item was defective on arrival.
+                    A replacement does not apply to:
+                </p>
+                <ul className="list-disc space-y-1.5 pl-5 marker:text-[#F8290A]">
+                    <li>Items you no longer want.</li>
+                    <li>Requests raised after 3 days of delivery.</li>
+                    <li>Claims with no full unboxing video.</li>
+                    <li>Damage from misuse, rough handling, normal wear, or water damage from wrong use.</li>
+                    <li>Items without their original box and accessories.</li>
+                    <li>Used gel beads and refills, unless they were faulty on arrival.</li>
+                </ul>
+            </Section>
+
+            <Section heading="9. Damaged or wrong item on arrival">
+                <p>
+                    If your order comes damaged or you get the wrong item, tell
+                    us within 3 days of delivery. Send your unboxing video and
+                    clear photos so we can approve a free replacement quickly.
                 </p>
             </Section>
 
-            <Section heading="8. Damaged or wrong items on arrival">
+            <Section heading="10. Contact and grievance">
                 <p>
-                    If you receive a damaged or incorrect product, report it within 6
-                    days of delivery with supporting photos so we can arrange a free
-                    replacement. Reporting transit damage sooner helps us resolve it
-                    faster.
-                </p>
-            </Section>
-
-            <Section heading="9. Contact & grievance">
-                <p>
-                    Support and grievances: hello@upyourplay.in. You may also reach
-                    the National Consumer Helpline at 1915.
+                    For help or any complaint, write to hello@upyourplay.in. You
+                    can also call the National Consumer Helpline on 1915.
                 </p>
             </Section>
 

@@ -391,7 +391,7 @@ export default function BuyNowSheet({ open, product, onClose }) {
                     {crossSell.length > 0 && (
                         <div className="mt-8">
                             <div className="font-inter text-[11px] font-semibold uppercase tracking-[0.3em] text-[#1a1a1a]/50">
-                                {hasItems ? "Complete your loadout" : "You might also like"}
+                                {hasItems ? "Complete your squad" : "You might also like"}
                             </div>
                             <ul className="mt-3 space-y-2.5">
                                 {crossSell.map((p) => (
@@ -479,7 +479,7 @@ export default function BuyNowSheet({ open, product, onClose }) {
                                 </div>
                             </div>
                             <p className="mt-1 font-inter text-[11px] text-[#1a1a1a]/40">
-                                Inclusive of all taxes. Shipping shown at checkout.
+                                Includes all taxes. Shipping shown at checkout.
                             </p>
                         </div>
                     )}
@@ -514,7 +514,7 @@ export default function BuyNowSheet({ open, product, onClose }) {
                                     </p>
                                 )}
                                 <p className="mt-2 text-center font-inter text-[11px] text-[#1a1a1a]/40">
-                                    Secure checkout. Shipping calculated at the next step.
+                                    Secure checkout. Shipping shown at the next step.
                                 </p>
                             </>
                         ) : (

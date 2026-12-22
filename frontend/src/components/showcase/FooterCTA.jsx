@@ -24,10 +24,10 @@ export default function FooterCTA() {
                             day.
                         </h2>
                         <p className="mt-6 max-w-md text-sm leading-relaxed text-zinc-400">
-                            The MP5K ships with a full charging kit, two drum
-                            mags and an extended-range nozzle. Built for garden
-                            duty, weekend pool runs and every sunny afternoon in
-                            between, the year round.
+                            The MP5K comes with a full charging kit, a 300ml tank
+                            and a long-range nozzle. Built for garden duty,
+                            weekend pool runs and every sunny afternoon, all year
+                            round.
                         </p>
                     </div>
 
