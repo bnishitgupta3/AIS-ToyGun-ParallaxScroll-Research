@@ -25,7 +25,7 @@ const WORDS = [
 
 /* Fun, year-round use cases as scannable tags; the accent tag invites people
    to dream up their own. */
-const USE_CASES = ["Water fights", "Garden duty", "Bike wash", "Cool off the dog", "Pool days", "Rooftop ambush"];
+const USE_CASES = ["Water fights", "Garden duty", "Cool off the dog", "Pool days", "Rooftop ambush"];
 
 /* Alternating brand red / yellow so the stat row reads as a vibrant set. */
 const STAT_COLORS = ["#F8F31A", "#F8290A", "#F8F31A", "#F8290A"];
