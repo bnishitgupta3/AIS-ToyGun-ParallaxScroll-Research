@@ -53,7 +53,7 @@ function PayBadge({ name, file }) {
         );
     }
     return (
-        <span className="flex h-10 w-[78px] items-center justify-center rounded-md bg-white px-2.5 shadow-sm">
+        <span className="flex h-9 w-14 items-center justify-center rounded-md bg-white px-1.5 shadow-sm">
             <img
                 src={asset("/assets/payments/" + file)}
                 alt={name}
@@ -61,7 +61,7 @@ function PayBadge({ name, file }) {
                 loading="lazy"
                 decoding="async"
                 onError={() => setFailed(true)}
-                className="max-h-7 max-w-full object-contain"
+                className="max-h-[26px] max-w-full object-contain"
             />
         </span>
     );
