@@ -193,11 +193,6 @@ export default function LandingFooter() {
                 {/* Bottom bar */}
                 <div className="mt-8 flex flex-col items-start justify-between gap-4 font-mono-tactical text-[10px] uppercase tracking-[0.3em] text-zinc-700 md:flex-row md:items-center">
                     <span>© 2026 Up Your Play · All rights reserved</span>
-                    <div className="flex items-center gap-5">
-                        <Link to="/404" className="text-zinc-700 transition-colors hover:text-[#F8290A]">
-                            404
-                        </Link>
-                    </div>
                 </div>
             </div>
         </footer>
