@@ -28,10 +28,44 @@ const NAV_LINKS = {
 };
 
 // Payment methods accepted (processed via Cashfree). Shown as the footer "We
-// accept" row. Text badges for now — to use the official brand marks, drop the
-// logo files into /assets/payments/ and render <img> here instead (brand logos
-// shouldn't be hand-reproduced in code).
-const PAYMENTS = ["UPI", "Visa", "Mastercard", "RuPay", "Amex", "Net Banking"];
+// accept" row as official brand logos — self-hosted SVGs in /assets/payments/
+// (not hand-reproduced). Net Banking has no brand mark, so it uses a generic
+// bank glyph. Each badge falls back to the method name as text if its logo
+// file is missing.
+const PAYMENTS = [
+    { name: "UPI", file: "upi.svg" },
+    { name: "Visa", file: "visa.svg" },
+    { name: "Mastercard", file: "mastercard.svg" },
+    { name: "RuPay", file: "rupay.svg" },
+    { name: "Amex", file: "amex.svg" },
+    { name: "Net Banking", file: "netbanking.svg" },
+];
+
+/* A single "we accept" badge: the brand logo on a white chip, falling back to
+   the method name as a text badge if the logo image fails to load. */
+function PayBadge({ name, file }) {
+    const [failed, setFailed] = useState(false);
+    if (failed) {
+        return (
+            <span className="rounded-md bg-white px-2.5 py-1.5 font-inter text-[11px] font-bold tracking-tight text-[#1a1a1a] shadow-sm">
+                {name}
+            </span>
+        );
+    }
+    return (
+        <span className="flex h-8 items-center justify-center rounded-md bg-white px-2.5 shadow-sm">
+            <img
+                src={asset("/assets/payments/" + file)}
+                alt={name}
+                title={name}
+                loading="lazy"
+                decoding="async"
+                onError={() => setFailed(true)}
+                className="h-5 w-auto object-contain"
+            />
+        </span>
+    );
+}
 
 export default function LandingFooter() {
     const [email, setEmail] = useState("");
@@ -180,12 +214,7 @@ export default function LandingFooter() {
                     </span>
                     <div className="flex flex-wrap items-center gap-2">
                         {PAYMENTS.map((p) => (
-                            <span
-                                key={p}
-                                className="rounded-md bg-white px-2.5 py-1.5 font-inter text-[11px] font-bold tracking-tight text-[#1a1a1a] shadow-sm"
-                            >
-                                {p}
-                            </span>
+                            <PayBadge key={p.name} name={p.name} file={p.file} />
                         ))}
                     </div>
                 </div>
