@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { Instagram } from "lucide-react";
 import { postSignup, isEmail } from "@/lib/notify";
 import DottedArrow from "@/components/landing/DottedArrow";
 import { asset } from "@/lib/asset";
@@ -25,8 +26,6 @@ const NAV_LINKS = {
         { label: "Returns & Shipping", to: "/returns" },
     ],
 };
-
-const SOCIALS = ["TK", "IG", "YT", "X"];
 
 // Payment methods accepted (processed via Cashfree). Shown as the footer "We
 // accept" row. Text badges for now — to use the official brand marks, drop the
@@ -77,15 +76,15 @@ export default function LandingFooter() {
                             for people who love to play.
                         </p>
                         <div className="mt-8 flex items-center gap-3">
-                            {SOCIALS.map((s) => (
-                                <a
-                                    key={s}
-                                    href="#"
-                                    className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-800 font-mono-tactical text-[10px] font-bold text-zinc-500 transition-all hover:border-[#F8290A] hover:text-[#F8290A]"
-                                >
-                                    {s}
-                                </a>
-                            ))}
+                            <a
+                                href="https://instagram.com/upyourplay_official"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Up Your Play on Instagram (@upyourplay_official)"
+                                className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-800 text-zinc-500 transition-all hover:border-[#F8290A] hover:text-[#F8290A]"
+                            >
+                                <Instagram size={18} strokeWidth={2} />
+                            </a>
                         </div>
                     </div>
 
